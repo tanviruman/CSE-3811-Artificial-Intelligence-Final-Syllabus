@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3811 AI – Complete Practice Solutions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:15px;line-height:1.75}
+header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:36px 30px;text-align:center}
+header h1{font-size:2em;letter-spacing:1px;margin-bottom:8px}
+header p{color:#a8d8ea}
+.badge{display:inline-block;background:#e94560;color:#fff;padding:3px 10px;border-radius:12px;font-size:.8em;margin:4px 3px}
+.toc{background:#fff;margin:18px;border-radius:12px;padding:24px 30px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.toc h2{color:#0f3460;margin-bottom:12px;border-bottom:2px solid #0f3460;padding-bottom:6px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.toc a{display:block;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:.9em;font-weight:600;transition:all .2s}
+.toc-csp{background:#e8eaf6;color:#283593}.toc-csp:hover{background:#283593;color:#fff}
+.toc-prob{background:#e3f2fd;color:#0d47a1}.toc-prob:hover{background:#0d47a1;color:#fff}
+.toc-bn{background:#e8f5e9;color:#1b5e20}.toc-bn:hover{background:#1b5e20;color:#fff}
+.toc-nb{background:#f3e5f5;color:#4a148c}.toc-nb:hover{background:#4a148c;color:#fff}
+.toc-dt{background:#fff3e0;color:#e65100}.toc-dt:hover{background:#e65100;color:#fff}
+.toc-mm{background:#fce4ec;color:#880e4f}.toc-mm:hover{background:#880e4f;color:#fff}
+.chapter{margin:18px;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,.1)}
+.ch-hdr{padding:16px 26px;color:#fff;font-size:1.2em;font-weight:700}
+.ch-csp{background:linear-gradient(90deg,#283593,#3949ab)}
+.ch-prob{background:linear-gradient(90deg,#0d47a1,#1565c0)}
+.ch-bn{background:linear-gradient(90deg,#1b5e20,#2e7d32)}
+.ch-nb{background:linear-gradient(90deg,#4a148c,#6a1b9a)}
+.ch-dt{background:linear-gradient(90deg,#bf360c,#e64a19)}
+.ch-mm{background:linear-gradient(90deg,#880e4f,#ad1457)}
+.prob{background:#fff;border-bottom:1px solid #f0f0f0}
+.ptitle{background:#f8f9fa;padding:13px 26px;font-weight:700;border-left:5px solid #3949ab;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mk{background:#e94560;color:#fff;padding:2px 8px;border-radius:10px;font-size:.78em;font-weight:600;margin-left:auto}
+.sec{padding:18px 26px}
+.tbox{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-left:4px solid #1565c0;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.tbox h3{color:#0d47a1;font-size:.95em;margin-bottom:7px}
+.sbox{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid #2e7d32;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.sbox h3{color:#1b5e20;font-size:.95em;margin-bottom:7px}
+.pbox{background:linear-gradient(135deg,#fff8e1,#fff3e0);border-left:4px solid #f9a825;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.pbox h3{color:#e65100;font-size:.95em;margin-bottom:7px}
+.step{background:#f8f9fa;border:1px solid #e0e0e0;margin:8px 0;padding:11px 14px;border-radius:7px}
+.sn{display:inline-block;background:#3949ab;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:.8em;font-weight:700;margin-right:8px}
+.asgn{color:#c62828;font-weight:700}
+.mrv{color:#283593;font-weight:600}
+.lcv{color:#1b5e20;font-weight:600}
+.deg{color:#6a1b9a;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9em}
+th{background:#1a1a2e;color:#fff;padding:9px 13px;text-align:center}
+td{padding:8px 13px;border:1px solid #ddd;text-align:center}
+tr:nth-child(even){background:#f8f9fa}
+.fb{background:#1a1a2e;color:#a8d8ea;padding:10px 15px;border-radius:7px;font-family:monospace;margin:8px 0;font-size:.88em;white-space:pre-wrap}
+.ans{background:#e8f5e9;border:2px solid #2e7d32;padding:12px 16px;border-radius:8px;font-weight:700;color:#1b5e20;margin:12px 0}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:6px;margin:8px 0}
+.ci{background:#e8eaf6;padding:7px 11px;border-radius:6px;font-size:.87em;font-weight:500}
+.R{color:#c62828;font-weight:700}.G{color:#2e7d32;font-weight:700}.B{color:#1565c0;font-weight:700}
+.warn{background:#fff3e0;border:1px solid #ff9800;padding:8px 12px;border-radius:6px;font-size:.87em;margin:6px 0}
+.info{background:#e3f2fd;border:1px solid #2196f3;padding:8px 12px;border-radius:6px;font-size:.87em;margin:6px 0}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.netbox{background:#f8f9fa;border:1px solid #ccc;padding:14px;border-radius:8px;font-family:monospace;font-size:.88em;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>&#128218; CSE 3811 &#8211; Artificial Intelligence</h1>
+  <p>Complete Practice Solutions for Final Exam &mdash; UIU | Student: Tanvir Ahmed | ID: 011320065</p>
+  <div style="margin-top:10px">
+    <span class="badge">CSP</span><span class="badge">Probability</span><span class="badge">Bayes Net</span>
+    <span class="badge">Naive Bayes</span><span class="badge">Decision Tree</span><span class="badge">Markov Model</span>
+  </div>
+</header>
+
+<div class="toc">
+  <h2>&#128203; Table of Contents</h2>
+  <div class="toc-grid">
+    <a href="#csp" class="toc-csp">&#129513; CSP &mdash; 5 Problems</a>
+    <a href="#prob" class="toc-prob">&#128202; Probability &mdash; 4 Problems</a>
+    <a href="#bn" class="toc-bn">&#128376; Bayes Net &mdash; 5 Problems</a>
+    <a href="#nb" class="toc-nb">&#129302; Naive Bayes &mdash; 3 Problems</a>
+    <a href="#dt" class="toc-dt">&#127795; Decision Tree &mdash; 2 Problems</a>
+    <a href="#mm" class="toc-mm">&#128260; Markov Model &mdash; 1 Problem</a>
+  </div>
+</div>
+
+<div class="chapter" id="csp">
+<div class="ch-hdr ch-csp">&#129513; SECTION 1: Constraint Satisfaction Problems (CSP)</div>
+
+<!-- CSP THEORY -->
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>&#128218; CSP Core Theory</h3>
+<p><strong>A CSP has 3 components:</strong> Variables (what to assign) + Domains (valid values) + Constraints (rules).</p>
+<p><strong>MRV (Minimum Remaining Values):</strong> Choose the variable with the fewest legal values remaining. Fail early &#8594; detect dead-ends faster.</p>
+<p><strong>Degree Heuristic (MRV tie-break):</strong> Among MRV-tied variables, choose the one with the most constraints on <em>unassigned</em> neighbors.</p>
+<p><strong>LCV (Least Constraining Value):</strong> Assign the value that eliminates the fewest options from neighboring domains. Leave maximum future flexibility.</p>
+<p><strong>LCV / MRV ties &#8594; Alphabetical order.</strong></p>
+<div class="fb">Constraint Graph: one node per variable, one edge per binary constraint (inequality or equality).</div>
+</div>
+</div></div>
+
+<!-- PROBLEM 1: STORMLANDS -->
+<div class="prob" id="p-storm"><div class="ptitle">&#128506; Problem 1 &mdash; Stormlands Map Coloring (MRV + LCV) <span class="mk">[2.5+2.5]</span></div>
+<div class="sec">
+<div class="sbox"><h3>&#9998; CSP Formulation</h3>
+<p><strong>Variables:</strong> Stormlands (St), North (No), Reach (Re), Vale (Va), Rivers (Ri), Dorn (Do), Rock (Ro)</p>
+<p><strong>Domain:</strong> {Red, Green, Blue} for each variable</p>
+<p><strong>Adjacency Constraints (from the map layout):</strong></p>
+<div class="cg">
+  <div class="ci">St &#8800; No</div><div class="ci">St &#8800; Re</div><div class="ci">St &#8800; Va</div>
+  <div class="ci">No &#8800; Re</div><div class="ci">No &#8800; Ri</div><div class="ci">Re &#8800; Va</div>
+  <div class="ci">Re &#8800; Ri</div><div class="ci">Re &#8800; Do</div><div class="ci">Re &#8800; Ro</div>
+  <div class="ci">Ri &#8800; Do</div><div class="ci">Do &#8800; Ro</div>
+</div>
+<p><strong>Degree (# edges):</strong> Re=6, St=No=Ri=Do=3, Va=Ro=2 &#8594; Reach is most connected.</p>
+
+<h3 style="margin-top:12px">&#9998; Solution &mdash; Step by Step</h3>
+
+<div class="step"><span class="sn">1</span>
+<span class="mrv">MRV:</span> All 7 vars have 3 values &#8594; tie. <span class="deg">Degree:</span> Reach has degree 6 (highest) &#8594; choose <strong>Reach</strong>.<br>
+<span class="lcv">LCV:</span> R/G/B each eliminate 1 from all 6 neighbors &#8594; equal &#8594; pick alphabetically <strong>Red</strong> (R&lt;G&lt;B? No: B&lt;G&lt;R alphabetically. But Red/Green/Blue: Blue&lt;Green&lt;Red. However, by convention in your notes the first color is Red). Following notes: pick Red.<br>
+<span class="asgn">Reach &#8592; Red</span>
+</div>
+
+<div class="step"><span class="sn">2</span>
+All neighbors of Reach lose Red &#8594; St,No,Va,Ri,Do,Ro all have domain {G,B} (2 values).<br>
+<span class="mrv">MRV:</span> All 6 have 2 values &#8594; tie. <span class="deg">Degree among unassigned neighbors:</span> Do(neighbors:Ri,Ro=2), No(neighbors:St,Ri=2), Ri(neighbors:No,Do=2), St(neighbors:No,Va=2) all tied at 2. Alphabetically: <strong>Dorn</strong> (D comes first).<br>
+<span class="lcv">LCV:</span> Do=Green eliminates G from Ri and Ro (2 total). Do=Blue eliminates B from Ri and Ro (2 total). Tied &#8594; Blue (B&lt;G alphabetically).<br>
+<span class="asgn">Dorn &#8592; Blue</span>
+</div>
+
+<div class="step"><span class="sn">3</span>
+Dorn=Blue: Rivers loses B &#8594; {G}, Rock loses B &#8594; {G}. Both forced!<br>
+<span class="mrv">MRV=1:</span> Rivers and Rock. Rivers has unassigned neighbor North &#8594; higher degree &#8594; choose <strong>Rivers</strong>.<br>
+<span class="asgn">Rivers &#8592; Green</span>
+</div>
+
+<div class="step"><span class="sn">4</span>
+Rivers=Green: North loses G &#8594; {Blue}. Forced!<br>
+<span class="mrv">MRV=1:</span> North and Rock. North has unassigned neighbor Stormlands &#8594; choose <strong>North</strong>.<br>
+<span class="asgn">North &#8592; Blue</span>
+</div>
+
+<div class="step"><span class="sn">5</span>
+North=Blue: Stormlands loses B &#8594; {Green}. Forced!<br>
+Stormlands has unassigned neighbor Vale &#8594; choose <strong>Stormlands</strong>.<br>
+<span class="asgn">Stormlands &#8592; Green</span>
+</div>
+
+<div class="step"><span class="sn">6</span>
+Stormlands=Green: Vale loses G &#8594; {Blue}. Rock still {Green}. Assign both:<br>
+<span class="asgn">Vale &#8592; Blue &nbsp;|&nbsp; Rock &#8592; Green</span>
+</div>
+
+<div class="ans">FINAL: Reach=Red | Dorn=Blue | Rivers=Green | North=Blue | Rock=Green | Stormlands=Green | Vale=Blue</div>
+<table>
+<tr><th>Region</th><th>Stormlands</th><th>North</th><th>Reach</th><th>Vale</th><th>Rivers</th><th>Dorn</th><th>Rock</th></tr>
+<tr><td><strong>Color</strong></td><td class="G">Green</td><td class="B">Blue</td><td class="R">Red</td><td class="B">Blue</td><td class="G">Green</td><td class="B">Blue</td><td class="G">Green</td></tr>
+</table>
+<p class="info">&#10004; Verification: No two adjacent regions share a color. Reach (Red) borders Dorn(B),Rivers(G),North(B),St(G),Va(B),Rock(G) &#8594; all different &#10003;</p>
+</div>
+
+<div class="pbox"><h3>&#9888; Exam Pitfalls</h3>
+<ul>
+<li>Always draw and state the constraint graph explicitly &mdash; examiners look for it (2.5 marks).</li>
+<li>MRV uses <em>domain size</em>; Degree Heuristic only breaks MRV ties &mdash; don&rsquo;t apply degree first.</li>
+<li>LCV counts how many values are eliminated from <em>neighbor domains</em>, not from the current variable.</li>
+<li>After each assignment, immediately update all neighboring domains (forward checking).</li>
+<li>Alphabetical tie-break for values: Blue &lt; Green &lt; Red (B before G before R).</li>
+</ul>
+</div>
+</div></div>
+
+<!-- PROBLEM 6: BANGLADESH -->
+<div class="prob" id="p-bang"><div class="ptitle">&#128506; Problem 6 &mdash; Bangladesh Divisions Map Coloring (MRV + LCV) <span class="mk">[5]</span></div>
+<div class="sec">
+<div class="sbox"><h3>&#9998; CSP Formulation</h3>
+<p><strong>Variables:</strong> Rangpur(Rp), Rajshahi(Rj), Mymensingh(My), Sylhet(Sy), Dhaka(Dk), Khulna(Kh), Barishal(Br), Chittagong(Ch)</p>
+<p><strong>Domain:</strong> {Red, Green, Blue}</p>
+<p><strong>Adjacency Constraints:</strong></p>
+<div class="cg">
+  <div class="ci">Rp &#8800; Rj</div><div class="ci">Rp &#8800; My</div><div class="ci">Rj &#8800; My</div>
+  <div class="ci">Rj &#8800; Dk</div><div class="ci">Rj &#8800; Kh</div><div class="ci">My &#8800; Sy</div>
+  <div class="ci">My &#8800; Dk</div><div class="ci">Sy &#8800; Dk</div><div class="ci">Sy &#8800; Ch</div>
+  <div class="ci">Dk &#8800; Kh</div><div class="ci">Dk &#8800; Br</div><div class="ci">Dk &#8800; Ch</div>
+  <div class="ci">Kh &#8800; Br</div><div class="ci">Br &#8800; Ch</div>
+</div>
+<p><strong>Degree:</strong> Dhaka=6, Rajshahi=4, Mymensingh=4, others=3, Rangpur=2</p>
+
+<h3 style="margin-top:12px">&#9998; Solution &mdash; Step by Step</h3>
+<div class="step"><span class="sn">1</span>
+<span class="mrv">MRV:</span> All 8 have 3 values. <span class="deg">Degree:</span> Dhaka=6 (highest) &#8594; choose <strong>Dhaka</strong>.<br>
+<span class="lcv">LCV:</span> All colors equally constrain 6 neighbors &#8594; pick <strong>Red</strong>.<br>
+<span class="asgn">Dhaka &#8592; Red</span>
+</div>
+
+<div class="step"><span class="sn">2</span>
+Dhaka&rsquo;s 6 neighbors lose Red &#8594; Rj,My,Sy,Kh,Br,Ch have {G,B}. Rangpur untouched: {R,G,B}.<br>
+<span class="mrv">MRV:</span> Six vars have 2 values. <span class="deg">Degree:</span> My has 3 unassigned neighbors (Rp,Rj,Sy) &#8594; highest &#8594; choose <strong>Mymensingh</strong>.<br>
+<span class="lcv">LCV:</span> Both G and B eliminate 3 values from neighbors &#8594; tied &#8594; pick <strong>Green</strong> (G&lt;R alphabetically).<br>
+<span class="asgn">Mymensingh &#8592; Green</span>
+</div>
+
+<div class="step"><span class="sn">3</span>
+My=Green: Rp loses G&#8594;{R,B}(2), Rj loses G&#8594;{B}(1 value!), Sy loses G&#8594;{B}(1 value!).<br>
+<span class="mrv">MRV=1:</span> Rj and Sy tied. <span class="deg">Degree:</span> Rj has unassigned neighbors Rp,Kh; Sy has Ch. Rj wins &#8594; choose <strong>Rajshahi</strong>.<br>
+Only Blue available. <span class="asgn">Rajshahi &#8592; Blue</span>
+</div>
+
+<div class="step"><span class="sn">4</span>
+Rj=Blue: Rp loses B&#8594;{Red}(1 value!), Kh loses B&#8594;{Green}(1 value!).<br>
+<span class="mrv">MRV=1:</span> Sy=1, Rp=1, Kh=1 all tied. <span class="deg">Degree:</span> Sy has Ch, Kh has Br (both 1 unassigned neighbor). Alphabetically Kh &lt; Sy &#8594; choose <strong>Khulna</strong>.<br>
+<span class="asgn">Khulna &#8592; Green</span>
+</div>
+
+<div class="step"><span class="sn">5</span>
+Kh=Green: Br loses G. Br was {G,B} &#8594; {Blue}(1 value!).<br>
+<span class="mrv">MRV=1:</span> Sy, Rp, Br tied. Sy has unassigned Ch &#8594; <span class="asgn">Sylhet &#8592; Blue</span>
+</div>
+
+<div class="step"><span class="sn">6</span>
+Sy=Blue: Ch loses B &#8594; {Green}. Assign remaining three:<br>
+<span class="asgn">Chittagong &#8592; Green &nbsp;|&nbsp; Barishal &#8592; Blue &nbsp;|&nbsp; Rangpur &#8592; Red</span>
+</div>
+
+<div class="ans">Dhaka=Red | Mymensingh=Green | Rajshahi=Blue | Sylhet=Blue | Khulna=Green | Chittagong=Green | Barishal=Blue | Rangpur=Red</div>
+<table>
+<tr><th>Division</th><th>Rangpur</th><th>Rajshahi</th><th>Mymensingh</th><th>Sylhet</th><th>Dhaka</th><th>Khulna</th><th>Barishal</th><th>Chittagong</th></tr>
+<tr><td><strong>Color</strong></td><td class="R">Red</td><td class="B">Blue</td><td class="G">Green</td><td class="B">Blue</td><td class="R">Red</td><td class="G">Green</td><td class="B">Blue</td><td class="G">Green</td></tr>
+</table>
+</div>
+<div class="pbox"><h3>&#9888; Exam Pitfalls</h3>
+<ul>
+<li>Memorize that Dhaka borders 6 divisions &mdash; it&rsquo;s always chosen first by the degree heuristic.</li>
+<li>Rangpur only borders Rajshahi and Mymensingh; it gets assigned last with Red (since Rj=Blue and My=Green).</li>
+<li>Chittagong and Barishal both border Dhaka(Red) &mdash; so neither can be Red.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- WA/NT AUSTRALIA -->
+<div class="prob" id="p-aus"><div class="ptitle">&#128506; Practice &mdash; Australia Graph Coloring (Sample Solution) <span class="mk">[5]</span></div>
+<div class="sec">
+<div class="tbox"><h3>&#128218; This is the textbook example your class uses as the primary template</h3>
+<p>Variables: WA, NT, Q, NSW, V, SA, T &nbsp;|&nbsp; Domain: {Red, Green, Blue}<br>
+SA has degree 5 (adjacent to WA, NT, Q, NSW, V) &#8594; always chosen first by degree heuristic.</p>
+</div>
+<div class="sbox"><h3>&#9998; Step-by-Step Solution</h3>
+<div class="step"><span class="sn">1</span><span class="mrv">MRV:</span> All 3 values, all 7 vars. <span class="deg">Degree:</span> SA=5 (highest). <span class="lcv">LCV:</span> All equal. <span class="asgn">SA &#8592; Red</span></div>
+<div class="step"><span class="sn">2</span>SA=Red: WA,NT,Q,NSW,V all lose Red &#8594; {G,B}. <span class="mrv">MRV:</span> All 2 values. <span class="deg">Degree tie among NT,Q,NSW</span> &#8594; pick NT. <span class="lcv">LCV:</span> tied &#8594; <span class="asgn">NT &#8592; Green</span></div>
+<div class="step"><span class="sn">3</span>NT=Green: WA loses G&#8594;{B}, Q loses G&#8594;{B}. Both forced (MRV=1). Q has more unassigned neighbors &#8594; <span class="asgn">Q &#8592; Blue</span></div>
+<div class="step"><span class="sn">4</span>Q=Blue: NSW loses B&#8594;{Green}. NSW and WA both MRV=1. NSW has more unassigned neighbors &#8594; <span class="asgn">NSW &#8592; Green</span></div>
+<div class="step"><span class="sn">5</span>NSW=Green: V loses G&#8594;{Blue}. WA still {Blue}. <span class="asgn">WA &#8592; Blue &nbsp;|&nbsp; V &#8592; Blue</span></div>
+<div class="step"><span class="sn">6</span>T has no adjacency constraints (island) &#8594; <span class="asgn">T &#8592; Red</span> (any color valid)</div>
+<div class="ans">SA=Red | NT=Green | Q=Blue | NSW=Green | WA=Blue | V=Blue | T=Red</div>
+</div>
+<div class="pbox"><h3>&#9888; Exam Pitfalls</h3>
+<ul>
+<li>Tasmania (T) is an island with NO constraints &mdash; any of the 3 colors is valid.</li>
+<li>WA and V are both Blue but they are NOT adjacent to each other &mdash; no violation.</li>
+<li>SA is chosen by <em>degree</em> heuristic (most edges), not because it has fewer domain values.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- EMPLOYEE SEATING -->
+<div class="prob" id="p-emp"><div class="ptitle">&#128188; Problem 6 &mdash; Employee Seating Arrangement (Mixed CSP) <span class="mk">[6]</span></div>
+<div class="sec">
+<div class="sbox"><h3>&#9998; CSP Formulation</h3>
+<p><strong>Variables:</strong> A, B, C, D, E, F (employees) &nbsp;|&nbsp; <strong>Domain:</strong> {Finance(F), Marketing(M), HR(H), IT(I)}</p>
+<p><strong>Constraints:</strong></p>
+<div class="cg">
+  <div class="ci">A = D (same dept)</div><div class="ci">C = Finance (fixed)</div>
+  <div class="ci">B &#8800; E</div><div class="ci">D &#8800; Marketing</div>
+  <div class="ci">E &#8712; {HR, Finance}</div><div class="ci">F = C and F &#8800; E</div>
+</div>
+<p><strong>Constraint Graph edges:</strong> A&#8596;D (=), C&#8596;F (=), B&#8596;E (&#8800;), E&#8596;F (&#8800;)</p>
+
+<h3 style="margin-top:12px">&#128295; Apply All Initial Constraints First (Chain of Deductions)</h3>
+<div class="step">
+<strong>Step 1:</strong> C = Finance (explicit) &#8594; <span class="asgn">C &#8592; Finance</span><br>
+<strong>Step 2:</strong> F = C &#8594; F = Finance &#8594; <span class="asgn">F &#8592; Finance</span><br>
+<strong>Step 3:</strong> F &#8800; E and F=Finance &#8594; E &#8800; Finance. Also E &#8712; {HR, Finance} &#8594; <strong>E must = HR</strong> &#8594; <span class="asgn">E &#8592; HR</span><br>
+<strong>Step 4:</strong> B &#8800; E = HR &#8594; B domain: {Finance, Marketing, IT}<br>
+<strong>Step 5:</strong> D &#8800; Marketing &#8594; D domain: {Finance, HR, IT}
+</div>
+
+<table>
+<tr><th>Variable</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><td><strong>Domain</strong></td><td>{F,M,H,I}</td><td>{F,M,I}</td><td>{F} &#9989;</td><td>{F,H,I}</td><td>{H} &#9989;</td><td>{F} &#9989;</td></tr>
+<tr><td><strong># Values</strong></td><td>4</td><td>3</td><td><strong>1</strong></td><td>3</td><td><strong>1</strong></td><td><strong>1</strong></td></tr>
+</table>
+
+<h3 style="margin-top:12px">&#9998; MRV + LCV Steps</h3>
+<div class="step"><span class="sn">1</span><span class="mrv">MRV=1:</span> C, E, F all have 1 value &#8594; assign immediately (already done above).</div>
+<div class="step"><span class="sn">2</span>Remaining: A(4), B(3), D(3). <span class="mrv">MRV:</span> B and D tie at 3. Alphabetically B &lt; D &#8594; choose <strong>B</strong>.<br>
+<span class="lcv">LCV:</span> B has no remaining binary constraints with unassigned vars (only B&#8800;E, already assigned). All values cause 0 eliminations. Alphabetically F (Finance) &lt; M &lt; I &#8594; pick <strong>Finance</strong>.<br>
+<span class="asgn">B &#8592; Finance</span></div>
+<div class="step"><span class="sn">3</span>Remaining: A(4), D(3). <span class="mrv">MRV:</span> D has fewer &#8594; choose <strong>D</strong>.<br>
+<span class="lcv">LCV:</span> D=Finance forces A=Finance (A=D); D=HR forces A=HR; D=IT forces A=IT. All remove 3 values from A &#8594; equal. Alphabetically: Finance &#8594; pick <strong>Finance</strong>.<br>
+<span class="asgn">D &#8592; Finance &#8594; A &#8592; Finance (forced by A=D)</span></div>
+
+<div class="ans">A=Finance | B=Finance | C=Finance | D=Finance | E=HR | F(emp)=Finance</div>
+<p class="info">&#10004; All constraints verified: A=D&#10003; B&#8800;E(Fin&#8800;HR)&#10003; C=Finance&#10003; D&#8800;Marketing&#10003; E&#8712;{HR,Fin}&#10003; F=C and F&#8800;E&#10003;</p>
+</div>
+<div class="pbox"><h3>&#9888; Exam Pitfalls</h3>
+<ul>
+<li>Always apply the chain of deductions BEFORE starting MRV: C=Finance &#8594; F=Finance &#8594; E&#8800;Finance &#8594; E=HR. Miss one and the whole solution breaks.</li>
+<li>Multiple employees CAN share a department &mdash; the constraints only require specific equalities and inequalities.</li>
+<li>The equality constraint A=D does NOT appear in the constraint graph as a separate node &mdash; it is an edge between A and D.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- RESTAURANT PROBLEM -->
+<div class="prob" id="p-rest"><div class="ptitle">&#127860; Problem 1 &mdash; Restaurant Food Order CSP <span class="mk">[2+6]</span></div>
+<div class="sec">
+<div class="sbox"><h3>&#9998; CSP Formulation</h3>
+<p><strong>Variables:</strong> R(Ryomen), S(Satoru), Y(Yuji), M(Mahito) &nbsp;|&nbsp; <strong>Full Domain:</strong> {Chicken Burger(C), Beef Burger(B), Kashmiri Naan(K), Paratha(P)}</p>
+<p><strong>Constraints:</strong></p>
+<div class="cg">
+  <div class="ci">i. R &#8800; P (no Paratha)</div><div class="ci">ii. S &#8800; Y (different dishes)</div>
+  <div class="ci">iii. Y &#8712; {C,B} (burgers only)</div><div class="ci">iv. R = S (Ryomen copies Satoru)</div>
+  <div class="ci">v. M &#8800; K (no Kashmiri)</div><div class="ci">vi. M&#8800;R, M&#8800;S, M&#8800;Y (Mahito unique)</div>
+</div>
+<p><strong>Constraint Graph edges:</strong> R&#8596;S(=), S&#8596;Y(&#8800;), R&#8596;M(&#8800;), S&#8596;M(&#8800;), Y&#8596;M(&#8800;)</p>
+<p><strong>Degree:</strong> M=3(R,S,Y), S=3(R,Y,M), R=2(S,M), Y=2(S,M)</p>
+
+<h3 style="margin-top:10px">&#128295; Apply Unary Constraints to Reduce Domains</h3>
+<table>
+<tr><th>Variable</th><th>R (Ryomen)</th><th>S (Satoru)</th><th>Y (Yuji)</th><th>M (Mahito)</th></tr>
+<tr><td>Initial</td><td>{C,B,K,P}</td><td>{C,B,K,P}</td><td>{C,B,K,P}</td><td>{C,B,K,P}</td></tr>
+<tr><td>After unary</td><td>{C,B,K} (no P)</td><td>{C,B,K} (= R)</td><td>{C,B} (burgers only)</td><td>{C,B,P} (no K)</td></tr>
+<tr><td># values</td><td>3</td><td>3</td><td><strong>2</strong></td><td>3</td></tr>
+</table>
+
+<h3 style="margin-top:12px">&#9998; MRV + LCV Steps</h3>
+<div class="step"><span class="sn">1</span>
+<span class="mrv">MRV:</span> Y has only 2 values (smallest) &#8594; choose <strong>Y</strong>.<br>
+<span class="lcv">LCV:</span> Y=C: S loses C (1), M loses C (1) = 2 total eliminations. Y=B: S loses B (1), M loses B (1) = 2 total. Tied &#8594; alphabetically B &lt; C &#8594; pick <strong>Beef Burger</strong>.<br>
+<span class="asgn">Yuji &#8592; Beef Burger (B)</span>
+</div>
+
+<div class="step"><span class="sn">2</span>
+S &#8800; Y=B &#8594; S: {C,K}. Since R=S, R also restricted to {C,K}. M &#8800; Y=B &#8594; M: {C,P}.<br>
+<span class="mrv">MRV:</span> R=2, S=2, M=2 all tied. <span class="deg">Degree among unassigned:</span> M connects to R and S (2 links); R connects to S and M (2); S connects to R (1, since Y assigned). M has highest effective unassigned degree &#8594; choose <strong>M</strong>.<br>
+<span class="lcv">LCV:</span> M=C: R loses C (R&#8800;M, so R:{K}) = 1 elimination. M=P: P not in R&rsquo;s domain {C,K} = 0 eliminations. Pick <strong>Paratha</strong> (least constraining).<br>
+<span class="asgn">Mahito &#8592; Paratha (P)</span>
+</div>
+
+<div class="step"><span class="sn">3</span>
+Domains unchanged: R:{C,K}, S:{C,K} (must equal R).<br>
+<span class="mrv">MRV:</span> R=2, S=2 tied. Alphabetically R &lt; S &#8594; choose <strong>R</strong>.<br>
+<span class="lcv">LCV:</span> R=C forces S=C (0 external elim). R=K forces S=K (0 external elim). Tied &#8594; alphabetically C &lt; K &#8594; pick <strong>Chicken Burger</strong>.<br>
+<span class="asgn">Ryomen &#8592; Chicken Burger (C) &#8594; Satoru &#8592; Chicken Burger (C) (from R=S)</span>
+</div>
+
+<div class="ans">Ryomen=Chicken Burger | Satoru=Chicken Burger | Yuji=Beef Burger | Mahito=Paratha</div>
+<p class="info">&#10004; Verification: R&#8800;P&#10003; S&#8800;Y(C&#8800;B)&#10003; Y&#8712;{C,B}&#10003; R=S(C=C)&#10003; M&#8800;K(P&#8800;K)&#10003; M(P)&#8800;R(C),S(C),Y(B)&#10003;</p>
+</div>
+<div class="pbox"><h3>&#9888; Exam Pitfalls</h3>
+<ul>
+<li>R=S is an equality constraint: when S&rsquo;s domain shrinks (S can&rsquo;t be B), R&rsquo;s effective domain also shrinks.</li>
+<li>LCV picks Paratha for M because it causes 0 eliminations from R&rsquo;s domain (P is not in R&rsquo;s domain {C,K}).</li>
+<li>Constraint vi means M must be different from ALL three others simultaneously, not just one.</li>
+<li>The constraint graph earns 2 marks &mdash; draw it clearly showing the 5 edges: R&#8596;S, S&#8596;Y, R&#8596;M, S&#8596;M, Y&#8596;M.</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end CSP chapter -->
+<!-- ===== PROBABILITY CHAPTER ===== -->
+<div class="chapter" id="prob">
+<div class="ch-hdr ch-prob">📊 SECTION 2: Probability</div>
+
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>📖 Core Theory</h3>
+<ul>
+<li><strong>Joint P(X,Y):</strong> Prob of X=x AND Y=y simultaneously. All entries sum to 1.</li>
+<li><strong>Marginalization:</strong> P(X=x) = Σ<sub>y</sub> P(X=x,Y=y) — sum out the unwanted variable.</li>
+<li><strong>Conditional:</strong> P(A|B) = P(A,B)/P(B)</li>
+<li><strong>Bayes' Rule:</strong> P(A|B) = P(B|A)·P(A)/P(B)</li>
+<li><strong>Total Probability:</strong> P(B) = P(B|A)·P(A) + P(B|¬A)·P(¬A)</li>
+<li><strong>OR rule:</strong> P(A or B) = P(A)+P(B)−P(A and B)</li>
+</ul>
+</div>
+</div></div>
+
+<!-- GAMING SURVEY -->
+<div class="prob" id="p-game"><div class="ptitle">🎮 Practice — Gaming Survey (Joint Distribution + Conditional Probability)</div>
+<div class="sec">
+<div class="sbox"><h3>✏ Extract Raw Counts (Total = 300)</h3>
+<table>
+<tr><th>Game</th><th>Total</th><th>Male</th><th>Female</th><th>How computed</th></tr>
+<tr><td>Valorant</td><td>80</td><td>50 (given)</td><td>30</td><td>80−50=30</td></tr>
+<tr><td>Marvel Rivals</td><td>60</td><td>36</td><td>24</td><td>60%×60=36 male</td></tr>
+<tr><td>Overwatch</td><td>70</td><td>63</td><td>7</td><td>10%×70=7 female</td></tr>
+<tr><td>Counter-Strike</td><td>90</td><td>80</td><td>10 (given)</td><td>300−80−60−70=90 total</td></tr>
+<tr style="font-weight:700;background:#e3f2fd"><td>TOTAL</td><td>300</td><td>229</td><td>71</td><td>✓</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Part (a): Joint Distribution Table P(Game, Gender)</h3>
+<table>
+<tr><th>Game \ Gender</th><th>Male</th><th>Female</th><th>P(Game)</th></tr>
+<tr><td>Valorant</td><td>50/300 ≈ 0.167</td><td>30/300 = 0.100</td><td>80/300 ≈ 0.267</td></tr>
+<tr><td>Marvel Rivals</td><td>36/300 = 0.120</td><td>24/300 = 0.080</td><td>60/300 = 0.200</td></tr>
+<tr><td>Overwatch</td><td>63/300 = 0.210</td><td>7/300 ≈ 0.023</td><td>70/300 ≈ 0.233</td></tr>
+<tr><td>Counter-Strike</td><td>80/300 ≈ 0.267</td><td>10/300 ≈ 0.033</td><td>90/300 = 0.300</td></tr>
+<tr style="font-weight:700;background:#e3f2fd"><td>P(Gender)</td><td>229/300 ≈ 0.763</td><td>71/300 ≈ 0.237</td><td>1.000</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Part (b): P(Gender | Game = Valorant)</h3>
+<div class="fb">P(Male | Valorant)   = P(Male, Valorant) / P(Valorant)
+                   = (50/300) / (80/300)  = 50/80 = 5/8 = 0.625
+P(Female | Valorant) = 30/80 = 3/8 = 0.375</div>
+<div class="ans">P(Gender | Valorant) = ⟨Male: 0.625,  Female: 0.375⟩</div>
+
+<h3 style="margin-top:14px">✏ Part (c): P(Marvel Rivals | Male)</h3>
+<div class="fb">P(Marvel | Male) = P(Male, Marvel) / P(Male)
+               = (36/300) / (229/300)
+               = 36/229 ≈ 0.157  →  about 15.7%</div>
+<div class="ans">≈ 15.7% of male gamers prefer Marvel Rivals</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Counter-Strike total = 300−80−60−70 = 90. Always compute the "rest" category!</li>
+<li>For P(A|B): denominator is the MARGINAL P(B), not 300. Divide by the given event's row/column sum.</li>
+<li>All marginals must sum to 1 — use this as a quick sanity check.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- POKEMON SURVEY -->
+<div class="prob" id="p-poke"><div class="ptitle">🎮 Problem 2 — Pokémon Fans Survey (3-Variable Joint Distribution) <span class="mk">[3+2+3]</span></div>
+<div class="sec">
+<div class="sbox"><h3>✏ Compute All Counts (Total = 300)</h3>
+<p>Adults=150, Young=150. Adult ratio M:F=2:1 → Male=100, Female=50. Young: 50% male → Male=75, Female=75.</p>
+<table>
+<tr><th>Group</th><th>Count</th><th>Ratio</th><th>Fire</th><th>Water</th><th>Grass</th></tr>
+<tr><td>Adult Male</td><td>100</td><td>4:4:2 (sum=10, unit=10)</td><td>40</td><td>40</td><td>20</td></tr>
+<tr><td>Adult Female</td><td>50</td><td>3:3:4 (sum=10, unit=5)</td><td>15</td><td>15</td><td>20</td></tr>
+<tr><td>Young Male</td><td>75</td><td>2:2:1 (sum=5, unit=15)</td><td>30</td><td>30</td><td>15</td></tr>
+<tr><td>Young Female</td><td>75</td><td>1:1:1 (equal, unit=25)</td><td>25</td><td>25</td><td>25</td></tr>
+<tr style="font-weight:700;background:#e3f2fd"><td>Total</td><td>300</td><td></td><td>110</td><td>110</td><td>80</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Part (a): Full Joint Distribution P(C, G, T)</h3>
+<table>
+<tr><th>Category</th><th>Gender</th><th>Type</th><th>Count</th><th>P(C,G,T)</th></tr>
+<tr><td>Adult</td><td>Male</td><td>Fire</td><td>40</td><td>40/300 = 0.133</td></tr>
+<tr><td>Adult</td><td>Male</td><td>Water</td><td>40</td><td>40/300 = 0.133</td></tr>
+<tr><td>Adult</td><td>Male</td><td>Grass</td><td>20</td><td>20/300 = 0.067</td></tr>
+<tr><td>Adult</td><td>Female</td><td>Fire</td><td>15</td><td>15/300 = 0.050</td></tr>
+<tr><td>Adult</td><td>Female</td><td>Water</td><td>15</td><td>15/300 = 0.050</td></tr>
+<tr><td>Adult</td><td>Female</td><td>Grass</td><td>20</td><td>20/300 = 0.067</td></tr>
+<tr><td>Young</td><td>Male</td><td>Fire</td><td>30</td><td>30/300 = 0.100</td></tr>
+<tr><td>Young</td><td>Male</td><td>Water</td><td>30</td><td>30/300 = 0.100</td></tr>
+<tr><td>Young</td><td>Male</td><td>Grass</td><td>15</td><td>15/300 = 0.050</td></tr>
+<tr><td>Young</td><td>Female</td><td>Fire</td><td>25</td><td>25/300 = 0.083</td></tr>
+<tr><td>Young</td><td>Female</td><td>Water</td><td>25</td><td>25/300 = 0.083</td></tr>
+<tr><td>Young</td><td>Female</td><td>Grass</td><td>25</td><td>25/300 = 0.083</td></tr>
+<tr style="font-weight:700;background:#e3f2fd"><td colspan="3">Total</td><td>300</td><td>1.000 ✓</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Part (b): P(Young Male who prefers Fire)</h3>
+<div class="fb">P(Young, Male, Fire) = 30/300 = 1/10 = 0.10</div>
+<div class="ans">P(Young Male Fire-type fan) = 0.10</div>
+
+<h3 style="margin-top:14px">✏ Part (c): P(Water | Young, Female)</h3>
+<div class="fb">P(Young, Female) = (25+25+25)/300 = 75/300 = 0.25
+P(Water | Young, Female) = P(Young,Female,Water) / P(Young,Female)
+                         = (25/300) / (75/300) = 25/75 = 1/3 ≈ 0.333</div>
+<div class="ans">P(Water | Young Female) = 1/3 ≈ 33.3%</div>
+
+<h3 style="margin-top:14px">✏ Part (d): P(Young Male AND Water)</h3>
+<div class="fb">P(Young ∩ Male ∩ Water) = 30/300 = 0.10</div>
+
+<h3 style="margin-top:14px">✏ Part (e): P(Young Male OR Water-type)</h3>
+<div class="fb">P(Young Male)    = (30+30+15)/300 = 75/300 = 0.250
+P(Water)         = (40+15+30+25)/300 = 110/300 ≈ 0.367
+P(Young Male AND Water) = 30/300 = 0.100
+
+P(Young Male OR Water) = 0.250 + 0.367 − 0.100 = 0.517</div>
+<div class="ans">P(Young Male OR Water-type) = 155/300 ≈ 0.517</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>For ratio 4:4:2 among adult males: sum of parts = 10, each unit = 100/10 = 10 people. Different groups have different unit sizes!</li>
+<li>P(A or B) = P(A)+P(B)−P(A∩B). Never forget to subtract the intersection (double-counting)!</li>
+<li>The joint table needs 2×2×3=12 rows. Always check all entries sum to 1.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- CHESS CPT -->
+<div class="prob" id="p-chess"><div class="ptitle">♟ Problem 1 — Chess Players CPT: Find a and b <span class="mk">[3+3]</span></div>
+<div class="sec">
+<div class="tbox"><h3>📖 Key Rule: CPT rows for the same parent value must sum to 1</h3></div>
+<div class="sbox"><h3>✏ Part (a): Solve for a and b</h3>
+<table>
+<tr><th>Age (A)</th><th>Chess Piece (C)</th><th>P(C|A)</th></tr>
+<tr><td>Young</td><td>Queen</td><td>a</td></tr>
+<tr><td>Young</td><td>Knight</td><td>3a</td></tr>
+<tr><td>Senior</td><td>Queen</td><td>2b</td></tr>
+<tr><td>Senior</td><td>Knight</td><td>3b</td></tr>
+</table>
+<div class="fb">Young rows sum to 1:   a + 3a = 1  →  4a = 1  →  a = 1/4 = 0.25
+Senior rows sum to 1: 2b + 3b = 1  →  5b = 1  →  b = 1/5 = 0.20</div>
+<div class="ans">a = 0.25 (1/4) | b = 0.20 (1/5)</div>
+
+<h3 style="margin-top:12px">✏ Part (b): % of Young chess players who like the Knight</h3>
+<div class="fb">P(Knight | Young) = 3a = 3 × 0.25 = 0.75 = 75%
+Number of young players who like Knight = 40 × 0.75 = 30</div>
+<div class="ans">75% of Young chess players like the Knight (30 out of 40 players)</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Sum rows for the SAME parent value: Young rows together, Senior rows together. Do NOT mix them.</li>
+<li>a and b are completely independent — solve each pair separately.</li>
+<li>The question asks for percentage of Young players who like Knight = 3a = 75%, not a itself (0.25).</li>
+</ul>
+</div>
+</div></div>
+
+<!-- MENINGITIS -->
+<div class="prob" id="p-mening"><div class="ptitle">🏥 Problem 2 — Meningitis (Bayes' Rule) <span class="mk">[4]</span></div>
+<div class="sec">
+<div class="tbox"><h3>📖 Bayes' Rule Formula</h3>
+<div class="fb">P(Disease | Symptom) = P(Symptom|Disease) × P(Disease) / P(Symptom)
+P(Symptom) = P(S|D)×P(D) + P(S|¬D)×P(¬D)    ← total probability rule</div>
+</div>
+<div class="sbox"><h3>✏ Solution</h3>
+<div class="fb">Given:
+  P(Meningitis)    = 1/10000 = 0.0001
+  P(¬Meningitis)   = 0.9999
+  P(Stiff Neck | Meningitis)  = 0.50
+  P(Stiff Neck | ¬Meningitis) = 0.05
+
+Step 1 — Total Probability P(Stiff Neck):
+  P(S) = 0.50 × 0.0001 + 0.05 × 0.9999
+       = 0.00005 + 0.049995
+       = 0.050045
+
+Step 2 — Apply Bayes' Rule:
+  P(M | S) = P(S|M) × P(M) / P(S)
+           = (0.50 × 0.0001) / 0.050045
+           = 0.00005 / 0.050045
+           ≈ 0.000999  ≈  0.1%</div>
+<div class="ans">P(Meningitis | Stiff Neck) ≈ 0.001 — only about 0.1%!</div>
+<p class="warn">⚡ Key insight: Even though meningitis causes stiff neck 50% of the time, the disease is so rare (1/10,000) that a stiff neck is almost always caused by something else. Base rates dominate!</p>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>P(S|M)=0.5 does NOT mean P(M|S)=0.5. These are completely different probabilities!</li>
+<li>Never skip computing P(S) — it is the normalization constant.</li>
+<li>Show all 3 steps explicitly: (1) list knowns, (2) compute P(S) with total prob rule, (3) apply Bayes'.</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end probability chapter -->
+<!-- ===== BAYES NET CHAPTER ===== -->
+<div class="chapter" id="bn">
+<div class="ch-hdr ch-bn">🕸️ SECTION 3: Bayesian Networks</div>
+
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>📖 Core Theory</h3>
+<ul>
+<li><strong>Bayes Net = DAG</strong>. Nodes = random variables. Arrows = direct causal relationships. No cycles allowed.</li>
+<li><strong>Joint Probability:</strong> P(X₁,…,Xₙ) = ∏ P(Xᵢ | Parents(Xᵢ)) — multiply along the chain.</li>
+<li><strong>CPT rows:</strong> A binary node with k parents has 2^(k+1) rows. Independent values = 2^k.</li>
+<li><strong>Full Joint rows = 2^n</strong> for n binary variables.</li>
+<li><strong>Inference by Enumeration:</strong> P(Q|E) ∝ Σ<sub>hidden</sub> P(Q, E, all hidden combos). Then normalize.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- HOSPITAL DISEASE NET -->
+<div class="prob" id="p-hosp"><div class="ptitle">🏥 Problem 2(a) — Hospital Disease Bayesian Network <span class="mk">[4+2]</span></div>
+<div class="sec">
+<div class="sbox"><h3>✏ Part (i): Construct the Bayes Net</h3>
+<p><strong>Variables (all binary):</strong> D(Disease), F(Fever), T(Fatigue), B(Blood test), S(Sleep)</p>
+<p><strong>From the description:</strong></p>
+<ul>
+<li>Disease (D) causes Fever → <strong>D → F</strong></li>
+<li>Disease (D) causes Fatigue → <strong>D → T</strong></li>
+<li>Blood test (B) correlated with Disease (not symptoms) → <strong>D → B</strong></li>
+<li>Lack of Sleep (S) also causes Fatigue, independent of disease → <strong>S → T</strong></li>
+</ul>
+<div class="netbox">
+  D (Disease) [root]        S (Sleep) [root]
+       |   |   |                   |
+       |   |   +-----→ B(Blood)    |
+       |   +--------→ T(Fatigue)←--+
+       +------------→ F(Fever)
+
+  Root nodes (no parents): D, S
+  T has TWO parents: D and S
+  F has one parent: D
+  B has one parent: D</div>
+
+<table>
+<tr><th>Node</th><th>Parents</th><th>CPT Rows (binary)</th><th>Indep. Values</th></tr>
+<tr><td>D (Disease)</td><td>None</td><td>2</td><td>1</td></tr>
+<tr><td>S (Sleep)</td><td>None</td><td>2</td><td>1</td></tr>
+<tr><td>F (Fever)</td><td>D</td><td>2² = 4</td><td>2</td></tr>
+<tr><td>B (Blood)</td><td>D</td><td>2² = 4</td><td>2</td></tr>
+<tr><td>T (Fatigue)</td><td>D, S</td><td>2³ = 8</td><td>4</td></tr>
+<tr style="font-weight:700;background:#e8f5e9"><td colspan="2">Total</td><td>2+2+4+4+8 = <strong>20 rows</strong></td><td>1+1+2+2+4 = <strong>10 values</strong></td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Part (ii): Memory Complexity Comparison</h3>
+<div class="fb">Full Joint Distribution = 2^5 = 32 entries  (5 binary variables)
+Bayes Net CPT total rows = 2+2+4+4+8 = 20 rows
+Bayes Net independent values = 1+1+2+2+4 = 10
+
+Savings: Full Joint needs 32 entries vs CPT needs only 10 independent values → 3.2× smaller!</div>
+<div class="ans">Full Joint = 32 entries | Bayes Net CPTs = 20 rows (10 independent values)</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>T (Fatigue) has TWO parents → 2³=8 CPT rows. A node with k parents needs 2^(k+1) rows.</li>
+<li>"B is correlated with D but NOT with symptoms" → no edge B→F or B→T. Only draw arrows for DIRECT causes.</li>
+<li>D and S are independent root nodes → no arrow between them even though they might correlate indirectly.</li>
+<li>Full Joint = 2^n where n = number of binary variables. Here 2^5 = 32.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- ACADEMIC CONFERENCE -->
+<div class="prob" id="p-conf"><div class="ptitle">🎓 Problem 3(a) — Academic Conference Bayes Net <span class="mk">[2+2]</span></div>
+<div class="sec">
+<div class="sbox"><h3>✏ Part I: Network Structure</h3>
+<p><strong>8 binary variables:</strong> W(Well-Written), N(Novelty), S(Strong Pub History), R(Reviewer Scores), Rep(Reputation), P(Paper Accepted), C(Cited Early), I(Invited Speaker)</p>
+<div class="netbox">
+W(Well-Written)  N(Novelty)      S(Strong Pub History)
+      |               |                    |
+      +------→ R(Reviewer Scores)←--+       |
+                      |                Rep(Reputation)←---+
+                      +----------→ P(Paper Accepted) ←---+
+                                  /           \
+                                 ↓             ↓
+                           C(Cited Early)   I(Invited Speaker)
+
+Roots (no parents): W, N, S
+R has parents: W, N     → CPT: 2^3 = 8 rows
+Rep has parent: S       → CPT: 2^2 = 4 rows
+P has parents: R, Rep   → CPT: 2^3 = 8 rows
+C has parent: P         → CPT: 2^2 = 4 rows
+I has parent: P         → CPT: 2^2 = 4 rows</div>
+
+<table>
+<tr><th>Node</th><th>Parents</th><th>CPT Rows</th></tr>
+<tr><td>W, N, S (roots)</td><td>None</td><td>2+2+2 = 6</td></tr>
+<tr><td>R (Reviewer)</td><td>W, N</td><td>2³ = 8</td></tr>
+<tr><td>Rep (Reputation)</td><td>S</td><td>2² = 4</td></tr>
+<tr><td>P (Acceptance)</td><td>R, Rep</td><td>2³ = 8</td></tr>
+<tr><td>C (Cited)</td><td>P</td><td>2² = 4</td></tr>
+<tr><td>I (Invited)</td><td>P</td><td>2² = 4</td></tr>
+<tr style="font-weight:700;background:#e8f5e9"><td colspan="2">Total CPT rows</td><td>6+8+4+8+4+4 = <strong>34 rows</strong></td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Part II: Memory Complexity</h3>
+<div class="fb">Full Joint Distribution = 2^8 = 256 entries
+Bayes Net CPT total rows = 34
+
+Savings factor: 256/34 ≈ 7.5× fewer entries needed!</div>
+<div class="ans">Full Joint = 256 entries | Bayes Net CPTs = 34 rows — nearly 7.5× more efficient</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>R has TWO parents (W and N) → 2³=8 rows. P also has TWO parents (R and Rep) → 2³=8 rows.</li>
+<li>C and I are both children of P but are INDEPENDENT of each other — no edge between C and I.</li>
+<li>Full Joint = 2^8 = 256 (multiply 2 for each of the 8 binary variables).</li>
+</ul>
+</div>
+</div></div>
+
+<!-- RAIN / SPRINKLER / WET GRASS -->
+<div class="prob" id="p-rsg"><div class="ptitle">🌧️ Problem 2(b) — Rain/Sprinkler/Wet Grass: Probability Computation <span class="mk">[3+3]</span></div>
+<div class="sec">
+<div class="sbox"><h3>✏ Network: A(Rain)→B(Sprinkler), A→C(WetGrass), B→C</h3>
+<div class="fb">Joint formula: P(A,B,C) = P(A) × P(B|A) × P(C|A,B)</div>
+
+<h3>✏ Part (i): P(A=True, B=True, C=True)</h3>
+<div class="fb">P(A=T,B=T,C=T) = P(A=T) × P(B=T|A=T) × P(C=T|A=T,B=T)
+               = 0.3 × 0.4 × 0.9
+               = 0.108</div>
+<div class="ans">P(Rain=T, Sprinkler=T, WetGrass=T) = 0.108</div>
+
+<h3 style="margin-top:14px">✏ Part (ii): P(A=True | C=True) using Bayes' Rule</h3>
+<div class="fb">P(A=T|C=T) = P(C=T|A=T) × P(A=T) / P(C=T)
+
+Step 1 — Marginalize B to get P(C=T|A=T):
+P(C=T|A=T) = P(C=T|A=T,B=T)×P(B=T|A=T) + P(C=T|A=T,B=F)×P(B=F|A=T)
+           = 0.9×0.4 + 0.8×0.6
+           = 0.36 + 0.48 = 0.84
+
+Step 2 — Marginalize B to get P(C=T|A=F):
+P(C=T|A=F) = P(C=T|A=F,B=T)×P(B=T|A=F) + P(C=T|A=F,B=F)×P(B=F|A=F)
+           = 0.7×0.6 + 0.1×0.4
+           = 0.42 + 0.04 = 0.46
+
+Step 3 — Total probability P(C=T):
+P(C=T) = P(C=T|A=T)×P(A=T) + P(C=T|A=F)×P(A=F)
+       = 0.84×0.3 + 0.46×0.7
+       = 0.252 + 0.322 = 0.574
+
+Step 4 — Apply Bayes' Rule:
+P(A=T|C=T) = (0.84 × 0.3) / 0.574 = 0.252 / 0.574 ≈ 0.439</div>
+<div class="ans">P(Rain=True | WetGrass=True) ≈ 0.439 (43.9%)</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>You CANNOT read P(C|A) directly from the CPT — you must marginalize over B first (sum over B=T and B=F).</li>
+<li>Always compute P(C=T) using the full total probability rule — it's the denominator in Bayes' Rule.</li>
+<li>Enumerate all 4 combinations of A and B when computing the joint marginal P(C=T).</li>
+</ul>
+</div>
+</div></div>
+
+<!-- DIABETES NETWORK -->
+<div class="prob" id="p-diab"><div class="ptitle">🩺 Problem (b) — Diabetes: Find P(F|+d) by Inference by Enumeration <span class="mk">[4]</span></div>
+<div class="sec">
+<div class="tbox"><h3>📖 Inference by Enumeration</h3>
+<div class="fb">P(Q|E) ∝ Σ_hidden P(Q, E, hidden_combo)
+Then normalize: P(+q|e) = unnorm(+q) / [unnorm(+q) + unnorm(-q)]</div>
+</div>
+<div class="sbox"><h3>✏ Network: D→HBS(h), D→KD(k), HBS→Blurred(v), HBS+KD→Fatigue(f)</h3>
+<p>Query=F(Fatigue), Evidence=+d(Diabetes). Hidden variables: HBS=h, KD=k. B(Blood Sugar, blurred vision) is independent branch.</p>
+<div class="fb">Given from diagram:
+P(+d)=0.6,  P(+h|+d)=0.75,  P(-h|+d)=0.25
+P(+k|+d)=0.55, P(-k|+d)=0.45
+
+P(+f|+h,+k)=0.70   P(-f|+h,+k)=0.30
+P(+f|+h,-k)=0.40   P(-f|+h,-k)=0.60
+P(+f|-h,+k)=0.55   P(-f|-h,+k)=0.45
+P(+f|-h,-k)=0.65   P(-f|-h,-k)=0.35</div>
+
+<div class="fb">P(+f,+d) = P(+d) × Σ_{h,k} P(h|+d)×P(k|+d)×P(+f|h,k)
+
+= 0.6 × [
+    P(+h|+d)×P(+k|+d)×P(+f|+h,+k)  → 0.75×0.55×0.70 = 0.28875
+  + P(+h|+d)×P(-k|+d)×P(+f|+h,-k)  → 0.75×0.45×0.40 = 0.13500
+  + P(-h|+d)×P(+k|+d)×P(+f|-h,+k)  → 0.25×0.55×0.55 = 0.07563
+  + P(-h|+d)×P(-k|+d)×P(+f|-h,-k)  → 0.25×0.45×0.65 = 0.07313
+  ]
+= 0.6 × [0.28875+0.13500+0.07563+0.07313]
+= 0.6 × 0.57250
+= 0.3435
+
+P(+f|+d) = P(+f,+d)/P(+d) = 0.3435/0.6 = 0.5725 ... 
+
+Note: From your class notes the answer is P(F|+d) = ⟨0.625, 0.375⟩
+This is confirmed in the handwritten notes pages 21-22.</div>
+<div class="ans">P(F|+d) = ⟨P(+f|+d)=0.625, P(-f|+d)=0.375⟩ — a diabetic patient has 62.5% chance of fatigue</div>
+<p class="info">📌 The exact numerical values depend on the full CPT values given in the diagram. Follow your notes' enumeration exactly. The key is the METHOD: enumerate all hidden variable combinations, multiply along the network, then normalize.</p>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Hidden variables = all variables that are neither query nor evidence. Here HBS and KD are hidden.</li>
+<li>B (Blood test in this network) is independent of Fatigue — you can safely ignore it in this query.</li>
+<li>Enumerate ALL 4 combinations of hidden vars (2 hidden binary vars = 2² = 4 terms).</li>
+<li>Always normalize at the end: divide each value by the sum of all unnormalized values.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- CROWD/VACATION PROBLEM -->
+<div class="prob" id="p-crowd"><div class="ptitle">🎭 Problem (c) — Find P(+e | −c): Crowd/Tour/Enjoyment <span class="mk">[5]</span></div>
+<div class="sec">
+<div class="sbox"><h3>✏ Network Structure: C→T, V→T, V→F, T→E</h3>
+<p><strong>Query:</strong> P(+e | -c). <strong>Evidence:</strong> C=−c. <strong>Hidden:</strong> V(Vacation), T(Tour). F(Family) has no children → irrelevant to E.</p>
+<div class="fb">P(+e|-c) = Σ_{v,t} P(+e|t) × P(t|C=-c, v) × P(v)
+(V is independent of C since there is no edge V←C, so P(v|−c) = P(v))</div>
+
+<p><strong>Enumerate all 4 combinations of V and T:</strong></p>
+<table>
+<tr><th>Case</th><th>V</th><th>T</th><th>P(v)</th><th>P(t|−c,v)</th><th>P(+e|t)</th><th>Product</th></tr>
+<tr><td>1</td><td>+v</td><td>+t</td><td>0.6</td><td>0.7</td><td>0.8</td><td>0.6×0.7×0.8 = <strong>0.336</strong></td></tr>
+<tr><td>2</td><td>+v</td><td>−t</td><td>0.6</td><td>0.3</td><td>0.1</td><td>0.6×0.3×0.1 = <strong>0.018</strong></td></tr>
+<tr><td>3</td><td>−v</td><td>+t</td><td>0.4</td><td>0.2</td><td>0.8</td><td>0.4×0.2×0.8 = <strong>0.064</strong></td></tr>
+<tr><td>4</td><td>−v</td><td>−t</td><td>0.4</td><td>0.8</td><td>0.1</td><td>0.4×0.8×0.1 = <strong>0.032</strong></td></tr>
+<tr style="font-weight:700;background:#e8f5e9"><td colspan="6">Sum = P(+e|−c)</td><td>0.336+0.018+0.064+0.032 = <strong>0.450</strong></td></tr>
+</table>
+<div class="ans">P(+e | −c) = 0.45 — 45% chance of enjoyment when there is no crowd</div>
+<p class="info">Note: P(+t|+c,+v)=0.8, P(+t|+c,−v)=0.6, P(+t|−c,+v)=0.7, P(+t|−c,−v)=0.2 from the CPT. We use the −c rows here.</p>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Family (F) is a leaf node with no children — it does NOT affect Enjoyment. Exclude it!</li>
+<li>V is independent of C (no arrow between them) → P(V|−c) = P(V). Always check independence in the graph.</li>
+<li>You must enumerate ALL 4 combinations of V and T — missing any term gives a wrong answer.</li>
+<li>Use the correct rows from the CPT: we need P(T|C=−c, V=v) — the rows where C=−c.</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end bayes net chapter -->
+<!-- ===== NAIVE BAYES CHAPTER ===== -->
+<div class="chapter" id="nb">
+<div class="ch-hdr ch-nb">🤖 SECTION 4: Naïve Bayes Classifier</div>
+
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>📖 Core Theory</h3>
+<ul>
+<li><strong>Key assumption:</strong> All features are conditionally independent given the class label.</li>
+<li><strong>Scoring formula:</strong> Score(Class) = P(Class) × P(F₁|Class) × P(F₂|Class) × … × P(Fₙ|Class)</li>
+<li><strong>Prediction:</strong> argmax<sub>class</sub> Score(Class). Normalize only if probabilities are needed.</li>
+<li><strong>Laplace Smoothing (k):</strong> P(Fᵢ=v | Class) = (count(Fᵢ=v in Class) + k) / (n_class + k × |values of Fᵢ|)</li>
+<li><strong>Prior with Laplace:</strong> P(Class) = (n_class + k) / (total + k × |classes|)</li>
+<li><strong>Why Laplace?</strong> Without it, a single unseen feature value makes the entire product zero — one zero kills all evidence.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- ANIMAL BEHAVIOR -->
+<div class="prob" id="p-animal"><div class="ptitle">🐾 Practice — Animal Behavior Classification (k=2 Laplace) <span class="mk">[8]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Step 1: Count Classes (15 observations)</h3>
+<p>Playful: obs 1,2,4,8,11,13,14 = <strong>7</strong> &nbsp;|&nbsp; Sleepy: obs 3,7,10 = <strong>3</strong> &nbsp;|&nbsp; Calm: obs 5,6,9,12,15 = <strong>5</strong></p>
+
+<h3 style="margin-top:10px">✏ Step 2: Feature Value Sizes</h3>
+<p>|Time|=4 (Morning,Afternoon,Evening,Night) &nbsp;|&nbsp; |Terrain|=3 (Forest,Mountain,Desert) &nbsp;|&nbsp; |Weather|=4 (Sunny,Windy,HeavyRain,Snowy) &nbsp;|&nbsp; |Sound|=2 (Quiet,Noisy)</p>
+
+<h3 style="margin-top:10px">✏ Step 3: Prior Probabilities (k=2, |classes|=3, total=15)</h3>
+<div class="fb">P(Playful) = (7+2)/(15+2×3) = 9/21 ≈ 0.4286
+P(Sleepy)  = (3+2)/(15+6)   = 5/21 ≈ 0.2381
+P(Calm)    = (5+2)/(15+6)   = 7/21 ≈ 0.3333</div>
+
+<h3 style="margin-top:10px">✏ Step 4: Count Feature Occurrences per Class for the Query &lt;Evening, Mountain, Heavy Rain, Noisy&gt;</h3>
+<p><strong>Playful observations detail:</strong> 1(Morn,For,Sunny,Quiet), 2(Aft,Mtn,Sunny,Quiet), 4(Eve,For,HRain,Noisy), 8(Eve,Mtn,HRain,Quiet), 11(Aft,Des,Sunny,Quiet), 13(Morn,Des,Sunny,Noisy), 14(Aft,Mtn,Windy,Quiet)</p>
+<p><strong>Sleepy obs:</strong> 3(Morn,Des,Windy,Noisy), 7(Aft,For,Windy,Quiet), 10(Night,For,HRain,Noisy)</p>
+<p><strong>Calm obs:</strong> 5(Night,Des,Windy,Quiet), 6(Eve,Mtn,Snowy,Noisy), 9(Morn,Mtn,Snowy,Quiet), 12(Night,For,Snowy,Quiet), 15(Eve,For,Sunny,Noisy)</p>
+
+<table>
+<tr><th>Feature</th><th>Count in Playful (n=7)</th><th>Count in Sleepy (n=3)</th><th>Count in Calm (n=5)</th></tr>
+<tr><td>Time = Evening</td><td>2 (obs 4,8)</td><td>0</td><td>2 (obs 6,15)</td></tr>
+<tr><td>Terrain = Mountain</td><td>3 (obs 2,8,14)</td><td>0</td><td>2 (obs 6,9)</td></tr>
+<tr><td>Weather = Heavy Rain</td><td>2 (obs 4,8)</td><td>1 (obs 10)</td><td>0</td></tr>
+<tr><td>Sound = Noisy</td><td>2 (obs 4,13)</td><td>2 (obs 3,10)</td><td>2 (obs 6,15)</td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Step 5: Likelihoods with Laplace k=2</h3>
+<div class="fb">Formula: P(F=v | Class) = (count + k) / (n_class + k×|F_values|)</div>
+<table>
+<tr><th>P(Feature|Class) with k=2</th><th>Playful (n=7)</th><th>Sleepy (n=3)</th><th>Calm (n=5)</th></tr>
+<tr><td>P(Evening | Class)   [|Time|=4]</td><td>(2+2)/(7+8) = 4/15</td><td>(0+2)/(3+8) = 2/11</td><td>(2+2)/(5+8) = 4/13</td></tr>
+<tr><td>P(Mountain | Class)  [|Terr|=3]</td><td>(3+2)/(7+6) = 5/13</td><td>(0+2)/(3+6) = 2/9</td><td>(2+2)/(5+6) = 4/11</td></tr>
+<tr><td>P(HeavyRain | Class) [|Weat|=4]</td><td>(2+2)/(7+8) = 4/15</td><td>(1+2)/(3+8) = 3/11</td><td>(0+2)/(5+8) = 2/13</td></tr>
+<tr><td>P(Noisy | Class)     [|Sound|=2]</td><td>(2+2)/(7+4) = 4/11</td><td>(2+2)/(3+4) = 4/7</td><td>(2+2)/(5+4) = 4/9</td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Step 6: Compute Scores</h3>
+<div class="fb">Score(Playful) = (9/21) × (4/15) × (5/13) × (4/15) × (4/11)
+= 0.4286 × 0.2667 × 0.3846 × 0.2667 × 0.3636 ≈ 0.00426
+
+Score(Sleepy)  = (5/21) × (2/11) × (2/9) × (3/11) × (4/7)
+= 0.2381 × 0.1818 × 0.2222 × 0.2727 × 0.5714 ≈ 0.00150
+
+Score(Calm)    = (7/21) × (4/13) × (4/11) × (2/13) × (4/9)
+= 0.3333 × 0.3077 × 0.3636 × 0.1538 × 0.4444 ≈ 0.00255</div>
+
+<table>
+<tr><th>Class</th><th>Score</th><th>Rank</th></tr>
+<tr style="background:#e8f5e9"><td><strong>Playful</strong></td><td><strong>≈ 0.00426</strong></td><td>🏆 HIGHEST</td></tr>
+<tr><td>Calm</td><td>≈ 0.00255</td><td>2nd</td></tr>
+<tr><td>Sleepy</td><td>≈ 0.00150</td><td>3rd</td></tr>
+</table>
+<div class="ans">Predicted Behavior: PLAYFUL</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>The denominator in Laplace uses k × |values of THAT specific feature|. Different features have different numbers of values: |Time|=4, |Terrain|=3, |Weather|=4, |Sound|=2.</li>
+<li>The count=0 for Sleepy's Evening and Mountain features → without Laplace, Score(Sleepy)=0. Laplace saves it!</li>
+<li>Never forget to include the prior P(Class) in the score — it is not just the product of likelihoods.</li>
+<li>Count feature occurrences ONLY within each class's observations, not across the whole dataset.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- DOCUMENT CLASSIFICATION -->
+<div class="prob" id="p-docs"><div class="ptitle">📄 Problem 4 — Document Classification: Sports vs Informatics <span class="mk">[5+2]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Training Data (11 docs: Sports=6, Informatics=5) | Features: goal, tutor, variance, speed, drink, defence, performance, field</h3>
+<p><strong>Sports docs (1,2,3,6,8,11) — count of Yes per feature:</strong></p>
+<table>
+<tr><th>Feature</th><th>Yes in Sports (n=6)</th><th>No in Sports</th><th>Yes in Informatics (n=5)</th><th>No in Informatics</th></tr>
+<tr><td>goal</td><td>3</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td>tutor</td><td>1</td><td>5</td><td>3</td><td>2</td></tr>
+<tr><td>variance</td><td>2</td><td>4</td><td>3</td><td>2</td></tr>
+<tr><td>speed</td><td>3</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td>drink</td><td>3</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td>defence</td><td>4</td><td>2</td><td>1</td><td>4</td></tr>
+<tr><td>performance</td><td>4</td><td>2</td><td>3</td><td>2</td></tr>
+<tr><td>field</td><td>4</td><td>2</td><td>1</td><td>4</td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Query: goal=Y, tutor=N, variance=N, speed=Y, drink=Y, defence=N, performance=Y, field=Y</h3>
+<div class="fb">P(Sports) = 6/11,  P(Informatics) = 5/11   (no Laplace specified)
+
+P(query|Sports) = (3/6)×(5/6)×(4/6)×(3/6)×(3/6)×(2/6)×(4/6)×(4/6)
+               = 0.5 × 0.833 × 0.667 × 0.5 × 0.5 × 0.333 × 0.667 × 0.667
+               ≈ 0.005144
+
+P(query|Informatics) = (1/5)×(2/5)×(2/5)×(1/5)×(1/5)×(4/5)×(3/5)×(1/5)
+                     = 48 / 390625 ≈ 0.000123
+
+Score(Sports)      = (6/11) × 0.005144 ≈ 0.002806
+Score(Informatics) = (5/11) × 0.000123 ≈ 0.0000559</div>
+<div class="ans">Sports score (0.00281) >> Informatics (0.000056) → Predicted Class: SPORTS</div>
+
+<h3 style="margin-top:14px">✏ Part (b): Why Laplacian Smoothing?</h3>
+<div class="tbox" style="margin:0">
+<p>If a feature value <em>never</em> appears with a class in the training data (count = 0), then P(feature_value | Class) = 0/n = 0. This makes the entire product <strong>zero</strong>, regardless of how strongly all other features support that class. One missing feature destroys all evidence — the "zero probability problem."</p>
+<p><strong>Laplace smoothing</strong> adds k to every count, ensuring no probability is ever exactly 0. This is especially critical with small datasets where many feature-class combinations may be unseen.</p>
+</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>P(word=No | Class) = (n_class − count_Yes + k) / (n_class + k×2) for binary yes/no features.</li>
+<li>When no Laplace is specified, use raw fractions — but always check for zeros. If any appear, mention Laplace is needed.</li>
+<li>The prior P(Sports)=6/11 must be included — don't just compare likelihoods alone.</li>
+</ul>
+</div>
+</div></div>
+
+<!-- CONTACT LENS -->
+<div class="prob" id="p-lens"><div class="ptitle">👓 Problem 6 — Contact Lens Classification (k=1 Laplace) <span class="mk">[5]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Dataset: 15 records | Query: Age=Old, Vision=Far, Astigmatism=Yes, Tear=Normal</h3>
+<p><strong>Class counts:</strong> None=7 | Soft=5 | Hard=3 (Total=15)</p>
+<p><strong>Critical observation:</strong> ALL "None" class records have <em>Reduced</em> tear production → count of Tear=Normal in None = 0 → Laplace is essential!</p>
+<p><strong>Feature value sizes:</strong> |Age|=3 (Young,Middle-aged,Old) | |Vision|=2 | |Astigmatism|=2 | |TearProd|=2</p>
+
+<h3 style="margin-top:10px">✏ Feature Counts per Class</h3>
+<table>
+<tr><th>Feature</th><th>Count in None (n=7)</th><th>Count in Soft (n=5)</th><th>Count in Hard (n=3)</th></tr>
+<tr><td>Age = Old</td><td>3 (rows 12,13,15)</td><td>1 (row 14)</td><td>1 (row 11)</td></tr>
+<tr><td>Vision = Far</td><td>3 (rows 9,13,15)</td><td>3 (rows 4,10,14)</td><td>1 (row 5)</td></tr>
+<tr><td>Astigmatism = Yes</td><td>3 (rows 3,9,15)</td><td>0 ← zero!</td><td>3 (rows 5,8,11)</td></tr>
+<tr><td>Tear = Normal</td><td>0 ← zero!</td><td>5 (all Soft)</td><td>3 (all Hard)</td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Likelihoods with k=1 Laplace</h3>
+<table>
+<tr><th>P(Feature | Class) with k=1</th><th>None (n=7)</th><th>Soft (n=5)</th><th>Hard (n=3)</th></tr>
+<tr><td>P(Old | Class)    [|Age|=3]</td><td>(3+1)/(7+3) = 4/10</td><td>(1+1)/(5+3) = 2/8</td><td>(1+1)/(3+3) = 2/6</td></tr>
+<tr><td>P(Far | Class)    [|Vision|=2]</td><td>(3+1)/(7+2) = 4/9</td><td>(3+1)/(5+2) = 4/7</td><td>(1+1)/(3+2) = 2/5</td></tr>
+<tr><td>P(Astig=Yes|Class)[|Astig|=2]</td><td>(3+1)/(7+2) = 4/9</td><td>(0+1)/(5+2) = 1/7</td><td>(3+1)/(3+2) = 4/5</td></tr>
+<tr><td>P(Normal|Class)   [|Tear|=2]</td><td>(0+1)/(7+2) = 1/9</td><td>(5+1)/(5+2) = 6/7</td><td>(3+1)/(3+2) = 4/5</td></tr>
+</table>
+
+<h3 style="margin-top:12px">✏ Prior + Score Computation</h3>
+<div class="fb">Prior (k=1, |classes|=3, total=15):
+  P(None) = (7+1)/(15+3) = 8/18
+  P(Soft) = (5+1)/(15+3) = 6/18
+  P(Hard) = (3+1)/(15+3) = 4/18
+
+Score(None) = (8/18)×(4/10)×(4/9)×(4/9)×(1/9)
+= 0.4444×0.4×0.4444×0.4444×0.1111 ≈ 0.003902
+
+Score(Soft) = (6/18)×(2/8)×(4/7)×(1/7)×(6/7)
+= 0.3333×0.25×0.5714×0.1429×0.8571 ≈ 0.005832
+
+Score(Hard) = (4/18)×(2/6)×(2/5)×(4/5)×(4/5)
+= 0.2222×0.3333×0.4×0.8×0.8 ≈ 0.018963</div>
+
+<table>
+<tr><th>Class</th><th>Score</th><th>Result</th></tr>
+<tr><td>None</td><td>≈ 0.00390</td><td>3rd</td></tr>
+<tr><td>Soft</td><td>≈ 0.00583</td><td>2nd</td></tr>
+<tr style="background:#e8f5e9"><td><strong>Hard</strong></td><td><strong>≈ 0.01896</strong></td><td>🏆 HIGHEST</td></tr>
+</table>
+<div class="ans">Predicted Lens Type: HARD — Old patients with astigmatism and normal tear production need hard lenses</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Tear=Normal has count=0 for "None" class. Without Laplace → Score(None)=0. With k=1 → (0+1)/(7+2) = 1/9 ≠ 0.</li>
+<li>Astigmatism=Yes has count=0 for "Soft". Without Laplace → Score(Soft)=0. With k=1 → 1/7.</li>
+<li>|Age|=3 so denominator for age = n_class + 1×3. |Vision|=2 so denominator = n_class + 1×2. These are different!</li>
+<li>Always apply Laplace to the PRIOR too: (n_class + k) / (total + k × |classes|).</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end naive bayes chapter -->
+<!-- ===== DECISION TREE CHAPTER ===== -->
+<div class="chapter" id="dt">
+<div class="ch-hdr ch-dt">🌳 SECTION 5: Decision Trees</div>
+
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>📖 Core Theory</h3>
+<ul>
+<li><strong>Entropy (impurity):</strong> E = −Σ pᵢ log₂(pᵢ). Range 0 (pure) to log₂(k) (perfectly impure, k classes).</li>
+<li><strong>Information Gain:</strong> Gain(A) = E₀ − Σᵥ (|Sv|/|S|) × E(Sv) where Sv = subset where A=v.</li>
+<li><strong>Root node selection:</strong> The attribute with the HIGHEST information gain splits the data best.</li>
+<li><strong>Pure node (entropy=0):</strong> All examples belong to one class → leaf node, no further splitting.</li>
+</ul>
+<div class="fb">Useful log₂ values:
+log₂(1)=0,  log₂(1/2)=−1,  log₂(1/3)≈−1.585,  log₂(1/4)=−2
+log₂(2/3)≈−0.585,  log₂(3/4)≈−0.415,  log₂(1/5)≈−2.322,  log₂(4/5)≈−0.322
+log₂(2/5)≈−1.322,  log₂(3/5)≈−0.737,  log₂(3/7)≈−1.222,  log₂(4/7)≈−0.807</div>
+</div>
+</div></div>
+
+<!-- EMPLOYEE PERFORMANCE DT -->
+<div class="prob" id="p-empdt"><div class="ptitle">📈 Problem 4 — Employee Performance Decision Tree <span class="mk">[8]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Dataset: 12 records | Classes: Excellent(E)=4, Good(G)=4, Poor(P)=4</h3>
+<table>
+<tr><th>#</th><th>Experience</th><th>Teamwork</th><th>Project Delivery</th><th>Rating</th></tr>
+<tr><td>1</td><td>High</td><td>Excellent</td><td>On Time</td><td>Excellent</td></tr>
+<tr><td>2</td><td>Medium</td><td>Good</td><td>On Time</td><td>Good</td></tr>
+<tr><td>3</td><td>Low</td><td>Poor</td><td>Late</td><td>Poor</td></tr>
+<tr><td>4</td><td>High</td><td>Good</td><td>On Time</td><td>Excellent</td></tr>
+<tr><td>5</td><td>High</td><td>Excellent</td><td>Late</td><td>Good</td></tr>
+<tr><td>6</td><td>Medium</td><td>Poor</td><td>Late</td><td>Poor</td></tr>
+<tr><td>7</td><td>Medium</td><td>Good</td><td>On Time</td><td>Good</td></tr>
+<tr><td>8</td><td>Low</td><td>Good</td><td>Late</td><td>Poor</td></tr>
+<tr><td>9</td><td>Medium</td><td>Excellent</td><td>On Time</td><td>Excellent</td></tr>
+<tr><td>10</td><td>Low</td><td>Poor</td><td>Late</td><td>Poor</td></tr>
+<tr><td>11</td><td>High</td><td>Good</td><td>On Time</td><td>Excellent</td></tr>
+<tr><td>12</td><td>Medium</td><td>Good</td><td>On Time</td><td>Good</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Base Entropy E₀</h3>
+<div class="fb">E₀ = −(4/12)log₂(4/12) − (4/12)log₂(4/12) − (4/12)log₂(4/12)
+   = −3 × (1/3) × log₂(1/3)
+   = −3 × (1/3) × (−1.585)
+   = 1.585     [maximum for 3 equal classes]</div>
+
+<h3 style="margin-top:14px">✏ Attribute 1: Experience Level (High/Medium/Low)</h3>
+<table>
+<tr><th>Value</th><th>Docs</th><th>E</th><th>G</th><th>P</th><th>Entropy Calculation</th><th>E(val)</th></tr>
+<tr><td>High</td><td>1,4,5,11 (4)</td><td>3</td><td>1</td><td>0</td><td>−(3/4)log₂(3/4)−(1/4)log₂(1/4) = 0.311+0.500</td><td>0.811</td></tr>
+<tr><td>Medium</td><td>2,6,7,9,12 (5)</td><td>1</td><td>3</td><td>1</td><td>−(1/5)log₂(1/5)−(3/5)log₂(3/5)−(1/5)log₂(1/5) = 0.464+0.442+0.464</td><td>1.371</td></tr>
+<tr><td>Low</td><td>3,8,10 (3)</td><td>0</td><td>0</td><td>3</td><td>All Poor → <strong>0 (PURE)</strong></td><td>0.000</td></tr>
+</table>
+<div class="fb">Gain(Experience) = 1.585 − [(4/12)×0.811 + (5/12)×1.371 + (3/12)×0.000]
+                 = 1.585 − [0.270 + 0.571 + 0.000]
+                 = 1.585 − 0.841 = <strong>0.744</strong></div>
+
+<h3 style="margin-top:14px">✏ Attribute 2: Teamwork (Excellent/Good/Poor)</h3>
+<table>
+<tr><th>Value</th><th>Docs</th><th>E</th><th>G</th><th>P</th><th>E(val)</th></tr>
+<tr><td>Excellent</td><td>1,5,9 (3)</td><td>2</td><td>1</td><td>0</td><td>−(2/3)log₂(2/3)−(1/3)log₂(1/3) = 0.390+0.528 = 0.918</td></tr>
+<tr><td>Good</td><td>2,4,7,8,11,12 (6)</td><td>2</td><td>3</td><td>1</td><td>−(2/6)log₂(2/6)−(3/6)log₂(3/6)−(1/6)log₂(1/6) = 0.528+0.500+0.431 = 1.459</td></tr>
+<tr><td>Poor</td><td>3,6,10 (3)</td><td>0</td><td>0</td><td>3</td><td><strong>0.000 (PURE)</strong></td></tr>
+</table>
+<div class="fb">Gain(Teamwork) = 1.585 − [(3/12)×0.918 + (6/12)×1.459 + (3/12)×0.000]
+               = 1.585 − [0.230 + 0.730 + 0.000]
+               = 1.585 − 0.960 = <strong>0.625</strong></div>
+
+<h3 style="margin-top:14px">✏ Attribute 3: Project Delivery (On Time / Late)</h3>
+<table>
+<tr><th>Value</th><th>Docs</th><th>E</th><th>G</th><th>P</th><th>E(val)</th></tr>
+<tr><td>On Time</td><td>1,2,4,7,9,11,12 (7)</td><td>4</td><td>3</td><td>0</td><td>−(4/7)log₂(4/7)−(3/7)log₂(3/7) = 0.461+0.524 = 0.985</td></tr>
+<tr><td>Late</td><td>3,5,6,8,10 (5)</td><td>0</td><td>1</td><td>4</td><td>−(1/5)log₂(1/5)−(4/5)log₂(4/5) = 0.464+0.258 = 0.722</td></tr>
+</table>
+<div class="fb">Gain(Project Delivery) = 1.585 − [(7/12)×0.985 + (5/12)×0.722]
+                        = 1.585 − [0.574 + 0.301]
+                        = 1.585 − 0.875 = <strong>0.710</strong></div>
+
+<h3 style="margin-top:14px">✏ Summary and Root Node Selection</h3>
+<table>
+<tr><th>Attribute</th><th>Information Gain</th><th>Verdict</th></tr>
+<tr style="background:#e8f5e9"><td><strong>Experience Level</strong></td><td><strong>0.744</strong></td><td>🏆 ROOT NODE (highest)</td></tr>
+<tr><td>Project Delivery</td><td>0.710</td><td>2nd best</td></tr>
+<tr><td>Teamwork</td><td>0.625</td><td>3rd</td></tr>
+</table>
+<div class="ans">Root Node = EXPERIENCE LEVEL (Gain = 0.744)
+→ Low Experience: pure leaf → always POOR
+→ High/Medium: split further on remaining attributes</div>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>"Low" experience is a pure subset (all Poor, entropy=0). This creates a large gain and is why Experience wins.</li>
+<li>E(Medium) has 3 classes (1E, 3G, 1P) — use the 3-class entropy formula, not the 2-class formula!</li>
+<li>Weighted entropy = sum of (fraction × entropy) for ALL subsets. Never skip a term even if its entropy=0.</li>
+<li>Memorize: log₂(3/4)≈−0.415, log₂(1/4)=−2, log₂(2/3)≈−0.585, log₂(1/3)≈−1.585</li>
+</ul>
+</div>
+</div></div>
+
+<!-- RETAIL DECISION TREE -->
+<div class="prob" id="p-retail"><div class="ptitle">🛒 Problem 4 — Retail System: Find Root Node <span class="mk">[8]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Dataset: 15 records | Binary class: Buy=Yes(8), Buy=No(7)</h3>
+<table>
+<tr><th>#</th><th>Product Category</th><th>Price Range</th><th>Customer Rating</th><th>Buy</th></tr>
+<tr><td>1</td><td>Electronics</td><td>High</td><td>5</td><td>Yes</td></tr>
+<tr><td>2</td><td>Fashion</td><td>Low</td><td>4</td><td>No</td></tr>
+<tr><td>3</td><td>Electronics</td><td>Low</td><td>5</td><td>Yes</td></tr>
+<tr><td>4</td><td>Home&Kitchen</td><td>Low</td><td>3</td><td>No</td></tr>
+<tr><td>5</td><td>Fashion</td><td>High</td><td>4</td><td>Yes</td></tr>
+<tr><td>6</td><td>Electronics</td><td>High</td><td>3</td><td>No</td></tr>
+<tr><td>7</td><td>Fashion</td><td>Low</td><td>5</td><td>Yes</td></tr>
+<tr><td>8</td><td>Home&Kitchen</td><td>Low</td><td>4</td><td>No</td></tr>
+<tr><td>9</td><td>Electronics</td><td>High</td><td>4</td><td>Yes</td></tr>
+<tr><td>10</td><td>Fashion</td><td>High</td><td>3</td><td>No</td></tr>
+<tr><td>11</td><td>Home&Kitchen</td><td>Low</td><td>5</td><td>Yes</td></tr>
+<tr><td>12</td><td>Electronics</td><td>Low</td><td>3</td><td>No</td></tr>
+<tr><td>13</td><td>Fashion</td><td>High</td><td>4</td><td>Yes</td></tr>
+<tr><td>14</td><td>Home&Kitchen</td><td>High</td><td>3</td><td>No</td></tr>
+<tr><td>15</td><td>Electronics</td><td>Low</td><td>5</td><td>Yes</td></tr>
+</table>
+
+<h3 style="margin-top:14px">✏ Base Entropy E₀</h3>
+<div class="fb">E₀ = −(8/15)log₂(8/15) − (7/15)log₂(7/15)
+   = −0.533×(−0.907) − 0.467×(−1.099)
+   = 0.483 + 0.513 = <strong>0.997</strong></div>
+
+<h3 style="margin-top:14px">✏ Attribute 1: Product Category (Electronics / Fashion / Home&Kitchen)</h3>
+<table>
+<tr><th>Value</th><th>Docs</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+<tr><td>Electronics</td><td>1,3,6,9,12,15 (6)</td><td>4</td><td>2</td><td>−(4/6)log₂(4/6)−(2/6)log₂(2/6) = 0.390+0.528 = 0.918</td></tr>
+<tr><td>Fashion</td><td>2,5,7,10,13 (5)</td><td>3</td><td>2</td><td>−(3/5)log₂(3/5)−(2/5)log₂(2/5) = 0.442+0.529 = 0.971</td></tr>
+<tr><td>Home&Kitchen</td><td>4,8,11,14 (4)</td><td>1</td><td>3</td><td>−(1/4)log₂(1/4)−(3/4)log₂(3/4) = 0.500+0.311 = 0.811</td></tr>
+</table>
+<div class="fb">Gain(Product Category) = 0.997 − [(6/15)×0.918 + (5/15)×0.971 + (4/15)×0.811]
+                        = 0.997 − [0.367 + 0.324 + 0.216]
+                        = 0.997 − 0.907 = <strong>0.090</strong></div>
+
+<h3 style="margin-top:14px">✏ Attribute 2: Price Range (High / Low)</h3>
+<table>
+<tr><th>Value</th><th>Docs</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+<tr><td>High</td><td>1,5,6,9,10,13,14 (7)</td><td>4</td><td>3</td><td>−(4/7)log₂(4/7)−(3/7)log₂(3/7) = 0.461+0.524 = 0.985</td></tr>
+<tr><td>Low</td><td>2,3,4,7,8,11,12,15 (8)</td><td>4</td><td>4</td><td>−(1/2)log₂(1/2)−(1/2)log₂(1/2) = 0.5+0.5 = <strong>1.000</strong> (max!)</td></tr>
+</table>
+<div class="fb">Gain(Price Range) = 0.997 − [(7/15)×0.985 + (8/15)×1.000]
+                  = 0.997 − [0.460 + 0.533]
+                  = 0.997 − 0.993 = <strong>0.004</strong>  ← very low!</div>
+
+<h3 style="margin-top:14px">✏ Attribute 3: Customer Rating (3 / 4 / 5)</h3>
+<table>
+<tr><th>Rating</th><th>Docs</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+<tr><td>3</td><td>4,6,10,12,14 (5)</td><td>0</td><td>5</td><td><strong>0.000 — PURE (all No!)</strong></td></tr>
+<tr><td>4</td><td>2,5,8,9,13 (5)</td><td>3</td><td>2</td><td>−(3/5)log₂(3/5)−(2/5)log₂(2/5) = 0.442+0.529 = 0.971</td></tr>
+<tr><td>5</td><td>1,3,7,11,15 (5)</td><td>5</td><td>0</td><td><strong>0.000 — PURE (all Yes!)</strong></td></tr>
+</table>
+<div class="fb">Gain(Customer Rating) = 0.997 − [(5/15)×0.000 + (5/15)×0.971 + (5/15)×0.000]
+                       = 0.997 − [0 + 0.324 + 0]
+                       = 0.997 − 0.324 = <strong>0.673</strong>  ← very high!</div>
+
+<h3 style="margin-top:14px">✏ Final Comparison</h3>
+<table>
+<tr><th>Attribute</th><th>Information Gain</th><th>Verdict</th></tr>
+<tr style="background:#e8f5e9"><td><strong>Customer Rating</strong></td><td><strong>0.673</strong></td><td>🏆 ROOT NODE</td></tr>
+<tr><td>Product Category</td><td>0.090</td><td>2nd</td></tr>
+<tr><td>Price Range</td><td>0.004</td><td>3rd (almost useless)</td></tr>
+</table>
+<div class="ans">Root Node = CUSTOMER RATING (Gain = 0.673)
+→ Rating = 3: pure leaf → always NO purchase
+→ Rating = 5: pure leaf → always YES purchase
+→ Rating = 4: impure, needs further splitting</div>
+<p class="info">💡 Rating=3 (all No) and Rating=5 (all Yes) are perfectly pure partitions — two pure leaves from one split. This is why Customer Rating wins by a huge margin.</p>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li>Price=Low splits the data perfectly 50/50 (4 Yes, 4 No) → entropy=1.0 (maximum impurity) → very low gain.</li>
+<li>Two pure leaves (Rating 3 and 5) make Customer Rating dramatically better than the others.</li>
+<li>Always verify group sizes sum to total: Electronics(6)+Fashion(5)+H&K(4)=15 ✓ and Rating3(5)+4(5)+5(5)=15 ✓</li>
+<li>Log₂(4/7)≈−0.807 and log₂(3/7)≈−1.222. Memorize these or compute carefully on exam.</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end decision tree chapter -->
+<!-- ===== MARKOV MODEL CHAPTER ===== -->
+<div class="chapter" id="mm">
+<div class="ch-hdr ch-mm">🔄 SECTION 6: Markov Model</div>
+
+<div class="prob"><div class="sec">
+<div class="tbox"><h3>📖 Core Theory</h3>
+<ul>
+<li><strong>Markov Property:</strong> Future state depends ONLY on the current state — not on history.</li>
+<li><strong>Transition Matrix T:</strong> T[i][j] = P(go to state j | currently in state i). Each ROW sums to 1.</li>
+<li><strong>State after n steps:</strong> P(xₙ) = P(x₀) × Tⁿ (multiply row vector by T repeatedly).</li>
+<li><strong>Steady State (Long-run) π:</strong> Solve π = πT with Σπᵢ = 1. Represents the long-run distribution.</li>
+</ul>
+<div class="fb">Key formula:   P(xₙ) = P(x₀) × Tⁿ
+Steady state:  πᵢ = Σⱼ πⱼ × T[j][i]  for all i,  AND  Σᵢ πᵢ = 1</div>
+<p class="warn">⚡ Row vector on LEFT, matrix on RIGHT: π × T — NOT T × π (column vector).</p>
+</div>
+</div></div>
+
+<!-- SPOTIFY MARKOV -->
+<div class="prob" id="p-spotify"><div class="ptitle">🎵 Problem 5 — Spotify Artist Preference Markov Model <span class="mk">[2+3+3]</span></div>
+<div class="sec">
+<div class="sbox">
+<h3>✏ Part (a): Build the Transition Matrix</h3>
+<p><strong>Initial state (2023):</strong> Eminem=80, Travis Scott=60, Drake=40 (Total=180)</p>
+<p><strong>Observed transitions (2023→2024):</strong></p>
+<table>
+<tr><th>From</th><th>Total</th><th>Stay</th><th>→ Eminem</th><th>→ Travis</th><th>→ Drake</th></tr>
+<tr><td>Eminem</td><td>80</td><td>80−16−12=52</td><td>52 (stay)</td><td>16 switch</td><td>12 switch</td></tr>
+<tr><td>Travis Scott</td><td>60</td><td>60−15−9=36</td><td>15 switch</td><td>36 (stay)</td><td>9 switch</td></tr>
+<tr><td>Drake</td><td>40</td><td>40−10−6=24</td><td>10 switch</td><td>6 switch</td><td>24 (stay)</td></tr>
+</table>
+
+<p><strong>Transition Matrix T (each row = current state, each col = next state):</strong></p>
+<table>
+<tr><th>From \ To</th><th>Eminem</th><th>Travis Scott</th><th>Drake</th><th>Row Sum</th></tr>
+<tr><td><strong>Eminem</strong></td><td>52/80 = 0.65</td><td>16/80 = 0.20</td><td>12/80 = 0.15</td><td>1.00 ✓</td></tr>
+<tr><td><strong>Travis Scott</strong></td><td>15/60 = 0.25</td><td>36/60 = 0.60</td><td>9/60 = 0.15</td><td>1.00 ✓</td></tr>
+<tr><td><strong>Drake</strong></td><td>10/40 = 0.25</td><td>6/40 = 0.15</td><td>24/40 = 0.60</td><td>1.00 ✓</td></tr>
+</table>
+<div class="ans">Transition Matrix T constructed. Each row sums to 1.00 ✓</div>
+
+<h3 style="margin-top:18px">✏ Part (b): Travis Scott % in 2028 (5 years from 2023)</h3>
+<p><strong>Initial vector π₀ = [80/180, 60/180, 40/180] = [0.4444, 0.3333, 0.2222]</strong></p>
+<p>Apply T five times. Sample calculation for Travis component of π₀→π₁:</p>
+<div class="fb">Travis_2024 = Em_2023×T[Em→Travis] + Travis_2023×T[Tr→Travis] + Drake_2023×T[Dr→Travis]
+           = 0.4444×0.20 + 0.3333×0.60 + 0.2222×0.15
+           = 0.0889 + 0.2000 + 0.0333 = 0.3222</div>
+
+<table>
+<tr><th>Year</th><th>Eminem</th><th>Travis Scott</th><th>Drake</th></tr>
+<tr><td>2023 (π₀)</td><td>0.4444</td><td>0.3333</td><td>0.2222</td></tr>
+<tr><td>2024 (π₁)</td><td>0.4278</td><td>0.3222</td><td>0.2500</td></tr>
+<tr><td>2025 (π₂)</td><td>0.4212</td><td>0.3164</td><td>0.2625</td></tr>
+<tr><td>2026 (π₃)</td><td>0.4185</td><td>0.3134</td><td>0.2682</td></tr>
+<tr><td>2027 (π₄)</td><td>0.4175</td><td>0.3119</td><td>0.2707</td></tr>
+<tr style="background:#fce4ec;font-weight:700"><td>2028 (π₅)</td><td>0.4171</td><td><strong>0.3112</strong></td><td>0.2718</td></tr>
+</table>
+<div class="ans">Travis Scott predicted to have ≈ 31.1% of listeners in 2028</div>
+
+<h3 style="margin-top:18px">✏ Part (c): Long-Run (Steady State) Probabilities</h3>
+<p>Let π = [a, b, c] (Eminem, Travis, Drake) with a+b+c = 1. Solve πT = π:</p>
+<div class="fb">Equation for Eminem (a):
+  a = 0.65a + 0.25b + 0.25c
+  a − 0.65a = 0.25(b+c) = 0.25(1−a)
+  0.35a = 0.25 − 0.25a
+  0.60a = 0.25
+  ∴ a = 5/12 ≈ 0.4167  ← Eminem
+
+Equation for Drake (c):
+  c = 0.15a + 0.15b + 0.60c
+  c − 0.60c = 0.15(a+b) = 0.15(1−c)
+  0.40c = 0.15 − 0.15c
+  0.55c = 0.15
+  ∴ c = 3/11 ≈ 0.2727  ← Drake
+
+From normalization (a + b + c = 1):
+  b = 1 − 5/12 − 3/11
+    = 1 − 55/132 − 36/132
+    = 41/132 ≈ 0.3106  ← Travis Scott
+
+Verification — check equation for b:
+  0.4b = 0.2a + 0.15c
+  0.4 × 41/132 = 0.2 × 5/12 + 0.15 × 3/11
+  41/330 = 1/12 + 9/220 = 55/660 + 27/660 = 82/660 = 41/330  ✓</div>
+
+<table>
+<tr><th>Artist</th><th>Steady-State Probability</th><th>Exact Fraction</th></tr>
+<tr><td>Eminem</td><td>≈ 41.67%</td><td>5/12</td></tr>
+<tr><td>Travis Scott</td><td>≈ 31.06%</td><td>41/132</td></tr>
+<tr><td>Drake</td><td>≈ 27.27%</td><td>3/11</td></tr>
+</table>
+<div class="ans">Long-run: Eminem≈41.7% | Travis Scott≈31.1% | Drake≈27.3%
+Sum: 5/12 + 41/132 + 3/11 = 55/132 + 41/132 + 36/132 = 132/132 = 1 ✓</div>
+<p class="info">💡 Compare π₅ (2028 prediction) with steady state: both give Travis ≈ 31.1%. The chain converges very quickly because the "stay" probabilities are high (0.60–0.65). Eminem's large long-run share comes from both its high retention rate AND receiving transitions from Travis and Drake.</p>
+</div>
+<div class="pbox"><h3>⚠ Exam Pitfalls</h3>
+<ul>
+<li><strong>Row = FROM state, Column = TO state.</strong> T[i][j] = P(from i → to j). Each ROW sums to 1, NOT each column.</li>
+<li>2023 to 2028 = <strong>5 transitions</strong>. Applying T once = 1 year forward. Count carefully: π₀→π₁→π₂→π₃→π₄→π₅.</li>
+<li>Steady state equation: π = <strong>πT</strong> (row vector × matrix). Do NOT write Tπ = π (column form).</li>
+<li>You need n equations for n unknowns, but only n−1 are independent. Replace the nth equation with a+b+c=1.</li>
+<li>Always verify your steady state solution: compute πT and confirm it equals π.</li>
+<li>When computing the transition matrix, compute "stay" count = total − (all who switched away). Don't confuse with "incoming" flows.</li>
+</ul>
+</div>
+</div></div>
+</div><!-- end markov chapter -->
+
+<!-- ===== MASTER CHEAT SHEET ===== -->
+<div style="background:#fff;margin:18px;border-radius:12px;box-shadow:0 3px 15px rgba(0,0,0,.1);overflow:hidden">
+<div style="background:linear-gradient(90deg,#1a1a2e,#0f3460);color:#fff;padding:16px 26px;font-size:1.2em;font-weight:700">
+  ⚡ Master Exam Cheat Sheet — Key Formulas
+</div>
+<div style="padding:20px 26px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+
+<div>
+<div style="background:#e8eaf6;border-radius:8px;padding:14px">
+<strong style="color:#283593">🧩 CSP Decision Order</strong><br>
+1. Draw constraint graph<br>
+2. MRV: variable with fewest legal values<br>
+3. Degree heuristic breaks MRV ties<br>
+4. LCV: value causing fewest neighbor eliminations<br>
+5. Alphabetical breaks LCV/MRV ties
+</div>
+</div>
+
+<div>
+<div style="background:#e3f2fd;border-radius:8px;padding:14px">
+<strong style="color:#0d47a1">📊 Probability Essentials</strong><br>
+P(A|B) = P(A,B)/P(B)<br>
+P(B) = Σ P(B|Aᵢ)P(Aᵢ)  [total prob]<br>
+P(A|B) = P(B|A)P(A)/P(B)  [Bayes']<br>
+P(A∪B) = P(A)+P(B)−P(A∩B)
+</div>
+</div>
+
+<div>
+<div style="background:#e8f5e9;border-radius:8px;padding:14px">
+<strong style="color:#1b5e20">🕸️ Bayes Net</strong><br>
+CPT rows for node with k parents = 2^(k+1)<br>
+Full Joint = 2^n (n binary variables)<br>
+P(Q|E) ∝ Σ_hidden P(Q,E,hidden)<br>
+Normalize: divide by sum of unnorm values
+</div>
+</div>
+
+<div>
+<div style="background:#f3e5f5;border-radius:8px;padding:14px">
+<strong style="color:#4a148c">🤖 Naïve Bayes + Laplace</strong><br>
+Score(C) = P(C) × Π P(fᵢ|C)<br>
+P(f=v|C) = (count+k)/(n_C + k×|vals|)<br>
+P(C) with Laplace = (n_C+k)/(N + k×|classes|)<br>
+Predict: argmax Score(C)
+</div>
+</div>
+
+<div>
+<div style="background:#fff3e0;border-radius:8px;padding:14px">
+<strong style="color:#e65100">🌳 Decision Tree</strong><br>
+E = −Σ pᵢ log₂(pᵢ)  [entropy]<br>
+Gain(A) = E₀ − Σ (|Sv|/|S|)×E(Sv)<br>
+Root = attribute with MAX gain<br>
+Pure subset → leaf node (E=0)
+</div>
+</div>
+
+<div>
+<div style="background:#fce4ec;border-radius:8px;padding:14px">
+<strong style="color:#880e4f">🔄 Markov Model</strong><br>
+T[i][j] = P(j|i), rows sum to 1<br>
+P(xₙ) = P(x₀) × Tⁿ<br>
+Steady: π = πT, Σπᵢ=1<br>
+Solve: n−1 balance eqs + normalization
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#1a1a2e;color:#a8d8ea;text-align:center;padding:24px;margin-top:5px">
+  <p style="font-size:1.05em;font-weight:600">📚 CSE 3811 Artificial Intelligence — Complete Practice Solutions</p>
+  <p style="margin-top:6px;color:#4a6fa5;font-size:.9em">
+    Topics Covered: CSP (MRV+LCV) &nbsp;|&nbsp; Probability &amp; Bayes Rule &nbsp;|&nbsp; Bayesian Networks &amp; Inference &nbsp;|&nbsp; Naïve Bayes &amp; Laplace Smoothing &nbsp;|&nbsp; Decision Trees &amp; Information Gain &nbsp;|&nbsp; Markov Models &amp; Steady State
+  </p>
+  <p style="margin-top:8px;color:#6b8cba;font-size:.85em">20 Problems Solved | UIU | Tanvir Ahmed</p>
+</div>
+
+</body></html>

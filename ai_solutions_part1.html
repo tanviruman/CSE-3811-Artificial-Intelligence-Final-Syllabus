@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3811 AI – Complete Practice Solutions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:15px;line-height:1.7}
+header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:36px 30px;text-align:center}
+header h1{font-size:2em;letter-spacing:1px;margin-bottom:8px}
+header p{color:#a8d8ea;font-size:1em}
+.badge{display:inline-block;background:#e94560;color:#fff;padding:3px 10px;border-radius:12px;font-size:.8em;margin:4px 3px}
+
+.toc{background:#fff;margin:18px;border-radius:12px;padding:24px 30px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.toc h2{color:#0f3460;margin-bottom:12px;font-size:1.15em;border-bottom:2px solid #0f3460;padding-bottom:6px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.toc a{display:block;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:.9em;font-weight:600;transition:all .2s}
+.toc-csp{background:#e8eaf6;color:#283593}.toc-csp:hover{background:#283593;color:#fff}
+.toc-prob{background:#e3f2fd;color:#0d47a1}.toc-prob:hover{background:#0d47a1;color:#fff}
+.toc-bn{background:#e8f5e9;color:#1b5e20}.toc-bn:hover{background:#1b5e20;color:#fff}
+.toc-nb{background:#f3e5f5;color:#4a148c}.toc-nb:hover{background:#4a148c;color:#fff}
+.toc-dt{background:#fff3e0;color:#e65100}.toc-dt:hover{background:#e65100;color:#fff}
+.toc-mm{background:#fce4ec;color:#880e4f}.toc-mm:hover{background:#880e4f;color:#fff}
+
+.chapter{margin:18px;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,.1)}
+.ch-header{padding:16px 26px;color:#fff;font-size:1.2em;font-weight:700;display:flex;align-items:center;gap:10px}
+.ch-csp{background:linear-gradient(90deg,#283593,#3949ab)}
+.ch-prob{background:linear-gradient(90deg,#0d47a1,#1565c0)}
+.ch-bn{background:linear-gradient(90deg,#1b5e20,#2e7d32)}
+.ch-nb{background:linear-gradient(90deg,#4a148c,#6a1b9a)}
+.ch-dt{background:linear-gradient(90deg,#bf360c,#e64a19)}
+.ch-mm{background:linear-gradient(90deg,#880e4f,#ad1457)}
+
+.problem{background:#fff;border-bottom:1px solid #f0f0f0}
+.prob-title{background:#f8f9fa;padding:13px 26px;font-size:1em;font-weight:700;color:#1a1a2e;border-left:5px solid #3949ab;display:flex;align-items:center;gap:8px}
+.marks{background:#e94560;color:#fff;padding:2px 8px;border-radius:10px;font-size:.78em;font-weight:600;margin-left:auto}
+
+.section{padding:18px 26px}
+.theory-box{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-left:4px solid #1565c0;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.theory-box h3{color:#0d47a1;font-size:.95em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.solution-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid #2e7d32;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.solution-box h3{color:#1b5e20;font-size:.95em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.pitfall-box{background:linear-gradient(135deg,#fff8e1,#fff3e0);border-left:4px solid #f9a825;padding:14px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.pitfall-box h3{color:#e65100;font-size:.95em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+
+.step{background:#f8f9fa;border:1px solid #e0e0e0;margin:8px 0;padding:11px 14px;border-radius:7px}
+.step-num{display:inline-block;background:#3949ab;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:.8em;font-weight:700;margin-right:8px}
+.assign{color:#c62828;font-weight:700;font-size:1.05em}
+.mrv{color:#283593;font-weight:600}
+.lcv{color:#1b5e20;font-weight:600}
+.degree{color:#6a1b9a;font-weight:600}
+
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9em}
+th{background:#1a1a2e;color:#fff;padding:9px 13px;text-align:center}
+td{padding:8px 13px;border:1px solid #ddd;text-align:center}
+tr:nth-child(even){background:#f8f9fa}
+.tbl-head{background:#283593;color:#fff}
+
+.formula-box{background:#1a1a2e;color:#a8d8ea;padding:10px 15px;border-radius:7px;font-family:'Courier New',monospace;margin:8px 0;font-size:.9em}
+.answer-box{background:#e8f5e9;border:2px solid #2e7d32;padding:12px 16px;border-radius:8px;font-weight:700;color:#1b5e20;margin:12px 0;display:flex;align-items:center;gap:8px}
+.answer-box::before{content:"✅";font-size:1.2em}
+
+.constraint-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;margin:8px 0}
+.constraint-item{background:#e8eaf6;padding:7px 11px;border-radius:6px;font-size:.87em;font-weight:500}
+.domain-item{background:#e8f5e9;padding:7px 11px;border-radius:6px;font-size:.87em}
+
+.color-R{color:#c62828;font-weight:700} .color-G{color:#2e7d32;font-weight:700} .color-B{color:#1565c0;font-weight:700}
+.warning{background:#fff3e0;border:1px solid #ff9800;padding:8px 12px;border-radius:6px;font-size:.87em;margin:6px 0}
+.info{background:#e3f2fd;border:1px solid #2196f3;padding:8px 12px;border-radius:6px;font-size:.87em;margin:6px 0}
+ul,ol{padding-left:22px} li{margin:4px 0}
+strong{color:#1a1a2e}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 CSE 3811 – Artificial Intelligence</h1>
+  <p>Complete Practice Solutions for Final Exam</p>
+  <div style="margin-top:10px">
+    <span class="badge">CSP</span><span class="badge">Probability</span><span class="badge">Bayes Net</span>
+    <span class="badge">Naive Bayes</span><span class="badge">Decision Tree</span><span class="badge">Markov Model</span>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a href="#csp" class="toc-csp">🧩 CSP (5 Problems)</a>
+    <a href="#prob" class="toc-prob">📊 Probability (2 Problems)</a>
+    <a href="#bn" class="toc-bn">🕸️ Bayes Net (7 Problems)</a>
+    <a href="#nb" class="toc-nb">🤖 Naive Bayes (3 Problems)</a>
+    <a href="#dt" class="toc-dt">🌳 Decision Tree (2 Problems)</a>
+    <a href="#mm" class="toc-mm">🔄 Markov Model (1 Problem)</a>
+  </div>
+</div>
+
+<!-- ================================================ CSP ================================================ -->
+<div class="chapter" id="csp">
+  <div class="ch-header ch-csp">🧩 Constraint Satisfaction Problems (CSP)</div>
+
+  <!-- THEORY BOX -->
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – CSP in 60 Seconds</h3>
+        <p><strong>CSP = Variables + Domains + Constraints.</strong> Goal: assign a value to every variable so ALL constraints are satisfied.</p>
+        <ul>
+          <li><strong>MRV (Minimum Remaining Values):</strong> Always pick the variable with the <em>fewest legal values left</em> in its domain. Intuition: tackle the hardest variable first, fail early.</li>
+          <li><strong>Degree Heuristic (MRV tie-break):</strong> Among MRV-tied variables, pick the one with the <em>most constraints on unassigned neighbors</em>.</li>
+          <li><strong>LCV (Least Constraining Value):</strong> For the chosen variable, assign the value that <em>eliminates the fewest values</em> from neighboring domains. Maximize future options.</li>
+          <li><strong>Tie in LCV → alphabetically smaller value.</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 1: STORMLANDS -->
+  <div class="problem" id="p-stormlands">
+    <div class="prob-title">🗺️ Problem 1 – Stormlands Map Coloring (MRV + LCV) <span class="marks">2.5+2.5</span></div>
+    <div class="section">
+
+      <div class="theory-box">
+        <h3>📖 Theory – Map Coloring as CSP</h3>
+        <p>Map coloring is the classic CSP. Each region = variable. Adjacency = inequality constraint (≠). Domain = {Red, Green, Blue}.</p>
+        <p>The <strong>Constraint Graph</strong> has one node per region and one edge per shared border.</p>
+      </div>
+
+      <div class="solution-box">
+        <h3>✏️ CSP Formulation</h3>
+        <p><strong>Variables:</strong> Stormlands (St), North (No), Reach (Re), Vale (Va), Rivers (Ri), Dorn (Do), Rock (Ro)</p>
+        <p><strong>Domain:</strong> {Red (R), Green (G), Blue (B)} for each variable</p>
+        <p><strong>Constraints (Adjacency from map):</strong></p>
+        <div class="constraint-list">
+          <div class="constraint-item">St ≠ No</div><div class="constraint-item">St ≠ Re</div>
+          <div class="constraint-item">St ≠ Va</div><div class="constraint-item">No ≠ Re</div>
+          <div class="constraint-item">No ≠ Ri</div><div class="constraint-item">Re ≠ Va</div>
+          <div class="constraint-item">Re ≠ Ri</div><div class="constraint-item">Re ≠ Do</div>
+          <div class="constraint-item">Re ≠ Ro</div><div class="constraint-item">Ri ≠ Do</div>
+          <div class="constraint-item">Do ≠ Ro</div>
+        </div>
+        <p><strong>Degree in constraint graph:</strong> St=3, No=3, Re=6, Va=2, Ri=3, Do=3, Ro=2</p>
+        <h3 style="margin-top:14px">✏️ Solution Using MRV + LCV</h3>
+
+        <div class="step">
+          <span class="step-num">1</span>
+          <span class="mrv">MRV:</span> All have 3 values → degree tie → <strong>Reach has degree 6</strong> (highest) → choose Reach.<br>
+          <span class="lcv">LCV:</span> R, G, B all equally constrain others (Reach has 6 neighbors, each loses 1 value regardless) → pick <strong>Red</strong> (alphabetically first).<br>
+          <span class="assign">Reach ← Red</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">2</span>
+          After Reach=Red, all neighbors of Reach lose Red → domains become {G,B} for St,No,Va,Ri,Do,Ro.<br>
+          <span class="mrv">MRV:</span> All 6 remaining have 2 values → degree tie at 2 for St, No, Ri, Do → alphabetically <strong>Dorn</strong> (D first).<br>
+          <span class="lcv">LCV:</span> Do=G eliminates G from Ri and Ro (2 total); Do=B eliminates B from Ri and Ro (2 total) → tied → pick <strong>Blue</strong> (B &lt; G).<br>
+          <span class="assign">Dorn ← Blue</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">3</span>
+          Ri and Ro both lose Blue → <strong>Rivers: {G}</strong>, <strong>Rock: {G}</strong>.<br>
+          <span class="mrv">MRV:</span> Rivers and Rock both have 1 value. Rivers has unassigned neighbor North; Rock has none → choose <strong>Rivers</strong> (higher degree).<br>
+          <span class="assign">Rivers ← Green</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">4</span>
+          North loses Green (Rivers=G) → <strong>North: {Blue}</strong>, 1 value.<br>
+          <span class="mrv">MRV:</span> North=1, Rock=1, tied. North has unassigned neighbor Stormlands → choose <strong>North</strong>.<br>
+          <span class="assign">North ← Blue</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">5</span>
+          Stormlands loses Blue (North=B) → <strong>Stormlands: {Green}</strong>.<br>
+          <span class="mrv">MRV:</span> St=1, Ro=1. Stormlands has unassigned neighbor Vale → choose <strong>Stormlands</strong>.<br>
+          <span class="assign">Stormlands ← Green</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">6</span>
+          Vale loses Green (St=G) → <strong>Vale: {Blue}</strong>. Rock still {Green}.<br>
+          Assign both remaining:<br>
+          <span class="assign">Vale ← Blue &nbsp;|&nbsp; Rock ← Green</span>
+        </div>
+        
+        <div class="answer-box">Final: Reach=Red &nbsp;|&nbsp; Dorn=Blue &nbsp;|&nbsp; Rivers=Green &nbsp;|&nbsp; North=Blue &nbsp;|&nbsp; Rock=Green &nbsp;|&nbsp; Stormlands=Green &nbsp;|&nbsp; Vale=Blue</div>
+        <table>
+          <tr><th>Region</th><th>Stormlands</th><th>North</th><th>Reach</th><th>Vale</th><th>Rivers</th><th>Dorn</th><th>Rock</th></tr>
+          <tr><td><strong>Color</strong></td><td class="color-G">Green</td><td class="color-B">Blue</td><td class="color-R">Red</td><td class="color-B">Blue</td><td class="color-G">Green</td><td class="color-B">Blue</td><td class="color-G">Green</td></tr>
+        </table>
+      </div>
+
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Always draw the constraint graph first — examiners look for it explicitly.</li>
+          <li>MRV uses domain size; degree heuristic only for tie-breaking MRV — don't mix them up.</li>
+          <li>LCV counts eliminations from <em>neighbor domains</em>, not from the current variable's domain.</li>
+          <li>After each assignment, immediately update all neighboring domains (forward checking).</li>
+          <li>For LCV ties, use alphabetical order of values: Blue &lt; Green &lt; Red.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 6: BANGLADESH -->
+  <div class="problem" id="p-bangladesh">
+    <div class="prob-title">🗺️ Problem 6 – Bangladesh Divisions Map Coloring <span class="marks">5</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ CSP Formulation</h3>
+        <p><strong>Variables:</strong> Rangpur (Rp), Rajshahi (Rj), Mymensingh (My), Sylhet (Sy), Dhaka (Dk), Khulna (Kh), Barishal (Br), Chittagong (Ch)</p>
+        <p><strong>Domain:</strong> {Red, Green, Blue}</p>
+        <p><strong>Adjacency constraints from the map:</strong></p>
+        <div class="constraint-list">
+          <div class="constraint-item">Rp ≠ Rj</div><div class="constraint-item">Rp ≠ My</div>
+          <div class="constraint-item">Rj ≠ My</div><div class="constraint-item">Rj ≠ Dk</div>
+          <div class="constraint-item">Rj ≠ Kh</div><div class="constraint-item">My ≠ Sy</div>
+          <div class="constraint-item">My ≠ Dk</div><div class="constraint-item">Sy ≠ Dk</div>
+          <div class="constraint-item">Sy ≠ Ch</div><div class="constraint-item">Dk ≠ Kh</div>
+          <div class="constraint-item">Dk ≠ Br</div><div class="constraint-item">Dk ≠ Ch</div>
+          <div class="constraint-item">Kh ≠ Br</div><div class="constraint-item">Br ≠ Ch</div>
+        </div>
+        <p><strong>Degree count:</strong> Dhaka=6 (highest), Rajshahi=4, Mymensingh=4, Sylhet=3, Khulna=3, Barishal=3, Chittagong=3, Rangpur=2</p>
+        <h3 style="margin-top:14px">✏️ Solution Using MRV + LCV</h3>
+
+        <div class="step">
+          <span class="step-num">1</span>
+          <span class="mrv">MRV:</span> All have 3 values → degree tie → <strong>Dhaka (degree 6)</strong> wins.<br>
+          <span class="lcv">LCV:</span> All colors equally constrain 6 neighbors → pick <strong>Red</strong>.<br>
+          <span class="assign">Dhaka ← Red</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">2</span>
+          Dhaka's neighbors lose Red → Rj:{G,B}, My:{G,B}, Sy:{G,B}, Kh:{G,B}, Br:{G,B}, Ch:{G,B}. Rangpur untouched:{R,G,B}.<br>
+          <span class="mrv">MRV:</span> Six variables have 2 values → degree among unassigned: My has 3 unassigned neighbors (Rp,Rj,Sy) → highest → choose <strong>Mymensingh</strong>.<br>
+          <span class="lcv">LCV:</span> G vs B each eliminates 3 neighbor values → tied → pick <strong>Green</strong> (G &lt; R alphabetically? Actually G &lt; R).<br>
+          <span class="assign">Mymensingh ← Green</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">3</span>
+          My=G updates: Rp loses G→{R,B}, Rj loses G→{B}(1 left!), Sy loses G→{B}(1 left!).<br>
+          <span class="mrv">MRV:</span> Rj and Sy both have 1 value. Rj has unassigned neighbors Rp,Kh; Sy has Ch. Rj wins degree tie.<br>
+          <span class="assign">Rajshahi ← Blue</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">4</span>
+          Rj=B updates: Rp loses B→{R}, Kh loses B→{G}(1 left!).<br>
+          <span class="mrv">MRV:</span> Sy=1, Rp=1, Kh=1. Sy has unassigned neighbor Ch; Kh has Br. Rp has none. Choose Sy or Kh (degree=1 each); alphabetically Kh &lt; Sy → choose <strong>Khulna</strong>.<br>
+          <span class="assign">Khulna ← Green</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">5</span>
+          Kh=G updates: Br loses G. Br was {G,B} → {B}(1 left!).<br>
+          <span class="mrv">MRV:</span> Sy=1, Rp=1, Br=1. Choose <strong>Sylhet</strong> (has unassigned neighbor Ch).<br>
+          <span class="assign">Sylhet ← Blue</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">6</span>
+          Sy=B updates: Ch loses B. Ch was {G,B} → {G}.<br>
+          <span class="mrv">MRV:</span> Rp=1, Br=1, Ch=1. Assign remaining in order:<br>
+          <span class="assign">Chittagong ← Green &nbsp;|&nbsp; Barishal ← Blue &nbsp;|&nbsp; Rangpur ← Red</span>
+        </div>
+
+        <div class="answer-box">Dhaka=Red | Mymensingh=Green | Rajshahi=Blue | Sylhet=Blue | Khulna=Green | Chittagong=Green | Barishal=Blue | Rangpur=Red</div>
+        <table>
+          <tr><th>Division</th><th>Rangpur</th><th>Rajshahi</th><th>Mymensingh</th><th>Sylhet</th><th>Dhaka</th><th>Khulna</th><th>Barishal</th><th>Chittagong</th></tr>
+          <tr><td><strong>Color</strong></td><td class="color-R">Red</td><td class="color-B">Blue</td><td class="color-G">Green</td><td class="color-B">Blue</td><td class="color-R">Red</td><td class="color-G">Green</td><td class="color-B">Blue</td><td class="color-G">Green</td></tr>
+        </table>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Know your Bangladesh division borders — Dhaka is the most connected (6 borders) and must be chosen first by degree.</li>
+          <li>Rangpur only touches Rajshahi and Mymensingh — it gets assigned last with Red since both neighbors are Blue and Green.</li>
+          <li>When two divisions share a border, they MUST have different colors — don't confuse the direction of the constraint.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM: WA/NT AUSTRALIA (Sample Solution) -->
+  <div class="problem" id="p-australia">
+    <div class="prob-title">🗺️ Practice – Australia Graph Coloring (Sample Solution) <span class="marks">5</span></div>
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 This is the textbook CSP example your class uses as a template</h3>
+        <p>Variables: WA, NT, Q, NSW, V, SA, T &nbsp;|&nbsp; Domain: {Red, Green, Blue}</p>
+        <p>SA is adjacent to WA, NT, Q, NSW, V (5 neighbors = highest degree) → chosen first by degree heuristic.</p>
+      </div>
+      <div class="solution-box">
+        <h3>✏️ Step-by-Step Solution</h3>
+        <div class="step"><span class="step-num">1</span> <span class="mrv">MRV:</span> All have 3 values. <span class="degree">Degree:</span> SA has 5 edges → choose SA. <span class="lcv">LCV:</span> all equal → <span class="assign">SA ← Red</span></div>
+        <div class="step"><span class="step-num">2</span> WA,NT,Q,NSW,V all lose Red → {G,B}. <span class="mrv">MRV:</span> All 2 values, degree tie among NT,Q,NSW → choose <strong>NT</strong>. <span class="lcv">LCV:</span> tied → <span class="assign">NT ← Green</span></div>
+        <div class="step"><span class="step-num">3</span> WA and Q both lose Green → {Blue} (1 value each). <span class="mrv">MRV=1:</span> tie between WA and Q. Degree: Q has more constraints → <span class="assign">Q ← Blue</span></div>
+        <div class="step"><span class="step-num">4</span> NSW loses Blue → {Green} (1 value). <span class="mrv">MRV:</span> WA=1, NSW=1 → degree: NSW has more unassigned neighbors → <span class="assign">NSW ← Green</span></div>
+        <div class="step"><span class="step-num">5</span> V loses Green → {Blue}. WA still {Blue}. Assign both: <span class="assign">WA ← Blue &nbsp;|&nbsp; V ← Blue</span></div>
+        <div class="step"><span class="step-num">6</span> T has no edges (island) → <span class="assign">T ← Red</span> (any color works)</div>
+        <div class="answer-box">SA=Red | NT=Green | Q=Blue | NSW=Green | WA=Blue | V=Blue | T=Red</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Tasmania (T) is an island with NO adjacency constraints — any color is valid. Don't overthink it.</li>
+          <li>SA is always chosen first because it has the MOST edges (degree=5), not because it has fewer domain values.</li>
+          <li>The solution works even though WA and V both get Blue because they are NOT adjacent to each other.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM: EMPLOYEE SEATING -->
+  <div class="problem" id="p-employee">
+    <div class="prob-title">💼 Problem 6 – Employee Seating (Non-Map CSP) <span class="marks">6</span></div>
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Theory – CSP with Mixed Constraints</h3>
+        <p>CSP is not just for map coloring! Any assignment problem with variables, domains, and constraints can be formulated as a CSP. The MRV+LCV algorithm works identically.</p>
+      </div>
+      <div class="solution-box">
+        <h3>✏️ CSP Formulation</h3>
+        <p><strong>Variables:</strong> A, B, C, D, E, F (employees)</p>
+        <p><strong>Domain:</strong> {Finance (F), Marketing (M), HR (H), IT (I)}</p>
+        <p><strong>Constraints from the problem:</strong></p>
+        <div class="constraint-list">
+          <div class="constraint-item">A = D (same dept)</div>
+          <div class="constraint-item">C = Finance (fixed)</div>
+          <div class="constraint-item">B ≠ E</div>
+          <div class="constraint-item">D ≠ Marketing</div>
+          <div class="constraint-item">E ∈ {HR, Finance}</div>
+          <div class="constraint-item">F = C AND F ≠ E</div>
+        </div>
+        <p style="margin-top:8px"><strong>Constraint Graph edges:</strong> A↔D (=), B↔E (≠), C↔F (=), E↔F (≠)</p>
+
+        <h3 style="margin-top:14px">🔧 Apply Initial Constraints First</h3>
+        <div class="step">
+          <strong>C = Finance</strong> (given directly) → C domain: {Finance}<br>
+          <strong>F = C = Finance</strong> and F ≠ E → F domain: {Finance}<br>
+          <strong>E ∈ {HR, Finance}</strong> and E ≠ Finance (since F=Finance and F≠E) → <strong>E domain: {HR}</strong><br>
+          <strong>B ≠ E = HR</strong> → B domain: {Finance, Marketing, IT}<br>
+          <strong>D ≠ Marketing</strong> → D domain: {Finance, HR, IT}
+        </div>
+        
+        <p><strong>Updated domains:</strong></p>
+        <table>
+          <tr><th>Variable</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F (emp)</th></tr>
+          <tr><td><strong>Domain</strong></td><td>{F,M,H,I}</td><td>{F,M,I}</td><td>{F}</td><td>{F,H,I}</td><td>{H}</td><td>{F}</td></tr>
+          <tr><td><strong># Values</strong></td><td>4</td><td>3</td><td><strong>1✓</strong></td><td>3</td><td><strong>1✓</strong></td><td><strong>1✓</strong></td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ MRV+LCV Steps</h3>
+        <div class="step"><span class="step-num">1</span> <span class="mrv">MRV=1:</span> C, E, F-emp all have 1 value → assign immediately.<br><span class="assign">C ← Finance | E ← HR | F(emp) ← Finance</span></div>
+        <div class="step"><span class="step-num">2</span> Remaining: A(4), B(3), D(3). <span class="mrv">MRV:</span> B and D tie at 3. <span class="degree">Degree:</span> B has 1 remaining constraint; D has 1 remaining (A=D). Alphabetically B &lt; D → choose <strong>B</strong>.<br><span class="lcv">LCV:</span> F,M,I all cause 0 eliminations to others (B only constrained with E, already assigned). Alphabetically: F. <span class="assign">B ← Finance</span></div>
+        <div class="step"><span class="step-num">3</span> Remaining: A(4), D(3). <span class="mrv">MRV:</span> D has 3, A has 4 → choose <strong>D</strong>.<br><span class="lcv">LCV:</span> D=Finance forces A=Finance (3 eliminations from A's domain); D=HR forces A=HR (3); D=IT forces A=IT (3) → all equal. Alphabetically: Finance &lt; HR &lt; IT → pick Finance. <span class="assign">D ← Finance → A ← Finance (from A=D)</span></div>
+        <div class="answer-box">A=Finance | B=Finance | C=Finance | D=Finance | E=HR | F(emp)=Finance</div>
+        <p class="info">✔ Verification: A=D ✓ | C=Finance ✓ | B(Fin)≠E(HR) ✓ | D≠Marketing ✓ | E=HR∈{HR,Fin} ✓ | F=C(Finance) and F≠E(HR) ✓</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Always derive all implicit constraints BEFORE starting MRV. Here: C=Finance → F=Finance → E≠Finance → E=HR (chain of deductions).</li>
+          <li>The equality constraint A=D means they must get the SAME value — not that they can't coexist in a department.</li>
+          <li>Multiple employees CAN be in the same department — there's no uniqueness constraint unless stated.</li>
+          <li>Reduce domains fully before the first MRV step — this makes the rest easier.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM: RESTAURANT (R, S, Y, M) -->
+  <div class="problem" id="p-restaurant">
+    <div class="prob-title">🍽️ Problem 1 – Restaurant Food Order (CSP) <span class="marks">2+6</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ CSP Formulation</h3>
+        <p><strong>Variables:</strong> R (Ryomen), S (Satoru), Y (Yuji), M (Mahito)</p>
+        <p><strong>Full domain:</strong> {Chicken Burger (C), Beef Burger (B), Kashmiri Naan (K), Paratha (P)}</p>
+        <p><strong>Constraints:</strong></p>
+        <div class="constraint-list">
+          <div class="constraint-item">i. R ≠ P (Ryomen hates Paratha)</div>
+          <div class="constraint-item">ii. S ≠ Y (different dishes)</div>
+          <div class="constraint-item">iii. Y ∈ {C, B} (Yuji: burgers only)</div>
+          <div class="constraint-item">iv. R = S (Ryomen copies Satoru)</div>
+          <div class="constraint-item">v. M ≠ K (Mahito no Kashmiri)</div>
+          <div class="constraint-item">vi. M ≠ R, M ≠ S, M ≠ Y (Mahito unique)</div>
+        </div>
+        <p style="margin-top:8px"><strong>Constraint Graph edges:</strong> R↔S (=), S↔Y (≠), R↔M (≠), S↔M (≠), Y↔M (≠)</p>
+        <p><strong>Degree:</strong> R=2, S=3, Y=2, M=3</p>
+
+        <h3 style="margin-top:14px">🔧 Apply Unary Constraints to Reduce Domains</h3>
+        <table>
+          <tr><th>Variable</th><th>R (Ryomen)</th><th>S (Satoru)</th><th>Y (Yuji)</th><th>M (Mahito)</th></tr>
+          <tr><td><strong>Initial</strong></td><td>{C,B,K,P}</td><td>{C,B,K,P}</td><td>{C,B,K,P}</td><td>{C,B,K,P}</td></tr>
+          <tr><td><strong>After unary</strong></td><td>{C,B,K} (no P)</td><td>{C,B,K} (= R)</td><td>{C,B} (burgers only)</td><td>{C,B,P} (no K)</td></tr>
+          <tr><td><strong># values</strong></td><td>3</td><td>3</td><td>2</td><td>3</td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ MRV + LCV Steps</h3>
+        <div class="step">
+          <span class="step-num">1</span>
+          <span class="mrv">MRV:</span> Y has 2 values (smallest) → choose <strong>Y</strong>.<br>
+          <span class="lcv">LCV:</span> Y=C: S loses C (1 elim), M loses C (1 elim) = 2 total. Y=B: S loses B (1), M loses B (1) = 2 total. Tied → alphabetically <strong>B &lt; C</strong> → pick B.<br>
+          <span class="assign">Y ← Beef Burger (B)</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">2</span>
+          S≠Y=B → S:{C,K}. Since R=S, R also restricts to {C,K}. M≠Y=B → M:{C,P}.<br>
+          <span class="mrv">MRV:</span> R=2, S=2, M=2 → all tied. <span class="degree">Degree among unassigned:</span> R has M (1); S has R (1); M has R and S (2) → M wins → choose <strong>M</strong>.<br>
+          <span class="lcv">LCV:</span> M=C: R loses C (R≠M) → R:{K} (1 elim). M=P: P not in R's domain → 0 eliminations. Pick <strong>P</strong> (least constraining).<br>
+          <span class="assign">M ← Paratha (P)</span>
+        </div>
+
+        <div class="step">
+          <span class="step-num">3</span>
+          No domain changes. R:{C,K}, S:{C,K}.<br>
+          <span class="mrv">MRV:</span> R=2, S=2 tied. Alphabetically R &lt; S → choose <strong>R</strong>.<br>
+          <span class="lcv">LCV:</span> R=C → S=C (forced). R=K → S=K (forced). Both cause same net effect. Alphabetically <strong>C &lt; K</strong> → pick C.<br>
+          <span class="assign">R ← Chicken Burger (C) → S ← Chicken Burger (C) [from R=S]</span>
+        </div>
+
+        <div class="answer-box">Ryomen=Chicken Burger | Satoru=Chicken Burger | Yuji=Beef Burger | Mahito=Paratha</div>
+        <p class="info">✔ All 6 constraints verified: R≠P ✓ | S≠Y (C≠B) ✓ | Y∈{C,B} ✓ | R=S (C=C) ✓ | M≠K ✓ | M(P)≠R(C)≠S(C)≠Y(B) ✓</p>
+      </div>
+
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>The equality constraint R=S means their VALUES must match, not just coexist. When S's domain changes, R's domain changes too.</li>
+          <li>Constraint vi (Mahito unique from everyone) means M must differ from ALL other three simultaneously.</li>
+          <li>The tie-breaking rule "alphabetically smaller" applies to both variables (MRV tie) AND values (LCV tie).</li>
+          <li>Draw the constraint graph for 2 marks — it shows the binary constraints only (unary ones are just domain restrictions).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ PROBABILITY ================================================ -->
+<div class="chapter" id="prob">
+  <div class="ch-header ch-prob">📊 Probability</div>
+
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – Probability in 60 Seconds</h3>
+        <ul>
+          <li><strong>Joint Distribution P(X,Y):</strong> Probability that X=x AND Y=y. Rows must sum to 1.</li>
+          <li><strong>Marginalization:</strong> P(X=x) = Σ_y P(X=x, Y=y) — sum out the other variable.</li>
+          <li><strong>Conditional:</strong> P(A|B) = P(A,B) / P(B) — "given B occurred, prob of A".</li>
+          <li><strong>Bayes' Rule:</strong> P(A|B) = P(B|A)·P(A) / P(B)</li>
+          <li><strong>P(A or B) = P(A) + P(B) − P(A and B)</strong> (inclusion-exclusion)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMING SURVEY -->
+  <div class="problem" id="p-gaming">
+    <div class="prob-title">🎮 Practice – Gaming Survey (Joint Distribution)</div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Extract the Data (Total: 300 gamers)</h3>
+        <table>
+          <tr><th>Game</th><th>Total</th><th>Male</th><th>Female</th></tr>
+          <tr><td>Valorant</td><td>80</td><td>50</td><td>30</td></tr>
+          <tr><td>Marvel Rivals</td><td>60</td><td>36 (60%)</td><td>24</td></tr>
+          <tr><td>Overwatch</td><td>70</td><td>63</td><td>7 (10%)</td></tr>
+          <tr><td>Counter-Strike</td><td>90 (300−80−60−70)</td><td>80</td><td>10 (given)</td></tr>
+          <tr style="font-weight:700;background:#e3f2fd"><td>Total</td><td>300</td><td>229</td><td>71</td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ Part (a): Joint Distribution Table P(Game, Gender)</h3>
+        <table>
+          <tr><th>Game \ Gender</th><th>Male</th><th>Female</th><th>Marginal P(Game)</th></tr>
+          <tr><td>Valorant</td><td>50/300 ≈ 0.167</td><td>30/300 = 0.100</td><td>80/300 ≈ 0.267</td></tr>
+          <tr><td>Marvel Rivals</td><td>36/300 = 0.120</td><td>24/300 = 0.080</td><td>60/300 = 0.200</td></tr>
+          <tr><td>Overwatch</td><td>63/300 = 0.210</td><td>7/300 ≈ 0.023</td><td>70/300 ≈ 0.233</td></tr>
+          <tr><td>Counter-Strike</td><td>80/300 ≈ 0.267</td><td>10/300 ≈ 0.033</td><td>90/300 = 0.300</td></tr>
+          <tr style="font-weight:700;background:#e3f2fd"><td>Marginal P(Gender)</td><td>229/300 ≈ 0.763</td><td>71/300 ≈ 0.237</td><td>1.000</td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ Part (b): P(Gender | Game=Valorant)</h3>
+        <div class="formula-box">P(Male | Valorant) = P(Male, Valorant) / P(Valorant) = (50/300) / (80/300) = 50/80 = 5/8 = 0.625</div>
+        <div class="formula-box">P(Female | Valorant) = 30/80 = 3/8 = 0.375</div>
+        <div class="answer-box">P(Gender|Valorant) = &lt;Male: 0.625, Female: 0.375&gt;</div>
+
+        <h3 style="margin-top:14px">✏️ Part (c): P(Marvel Rivals | Male)</h3>
+        <div class="formula-box">P(Marvel|Male) = P(Male, Marvel) / P(Male) = (36/300) / (229/300) = 36/229 ≈ 0.157 ≈ 15.7%</div>
+        <div class="answer-box">About 15.7% of male gamers play Marvel Rivals</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Counter-Strike total = 300 − 80 − 60 − 70 = 90. Don't forget to compute this — it's not given directly.</li>
+          <li>For conditional probability: the denominator is the MARGINAL (row/column sum), not 300.</li>
+          <li>All rows in the joint table must sum to the marginals, and all marginals must sum to 1.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- POKEMON SURVEY -->
+  <div class="problem" id="p-pokemon">
+    <div class="prob-title">🎮 Problem 2 – Pokémon Fans Survey (3-Variable Joint Distribution) <span class="marks">3+2+3</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Extract All Numbers (Total: 300 fans)</h3>
+        <table>
+          <tr><th>Group</th><th>Count</th><th>Fire</th><th>Water</th><th>Grass</th></tr>
+          <tr><td>Adult Male (ratio 2:1 in adults)</td><td>100</td><td>40 (4/10)</td><td>40 (4/10)</td><td>20 (2/10)</td></tr>
+          <tr><td>Adult Female</td><td>50</td><td>15 (3/10)</td><td>15 (3/10)</td><td>20 (4/10)</td></tr>
+          <tr><td>Young Male (50% of 150)</td><td>75</td><td>30 (2/5)</td><td>30 (2/5)</td><td>15 (1/5)</td></tr>
+          <tr><td>Young Female</td><td>75</td><td>25 (1/3)</td><td>25 (1/3)</td><td>25 (1/3)</td></tr>
+          <tr style="font-weight:700;background:#e3f2fd"><td>Total</td><td>300</td><td>110</td><td>110</td><td>80</td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ Part (a): Full Joint Distribution P(C, G, T)</h3>
+        <table>
+          <tr><th>Category (C)</th><th>Gender (G)</th><th>Type (T)</th><th>Count</th><th>P(C,G,T)</th></tr>
+          <tr><td>Adult</td><td>Male</td><td>Fire</td><td>40</td><td><strong>40/300 ≈ 0.133</strong></td></tr>
+          <tr><td>Adult</td><td>Male</td><td>Water</td><td>40</td><td>40/300 ≈ 0.133</td></tr>
+          <tr><td>Adult</td><td>Male</td><td>Grass</td><td>20</td><td>20/300 ≈ 0.067</td></tr>
+          <tr><td>Adult</td><td>Female</td><td>Fire</td><td>15</td><td>15/300 = 0.050</td></tr>
+          <tr><td>Adult</td><td>Female</td><td>Water</td><td>15</td><td>15/300 = 0.050</td></tr>
+          <tr><td>Adult</td><td>Female</td><td>Grass</td><td>20</td><td>20/300 ≈ 0.067</td></tr>
+          <tr><td>Young</td><td>Male</td><td>Fire</td><td>30</td><td>30/300 = 0.100</td></tr>
+          <tr><td>Young</td><td>Male</td><td>Water</td><td>30</td><td>30/300 = 0.100</td></tr>
+          <tr><td>Young</td><td>Male</td><td>Grass</td><td>15</td><td>15/300 = 0.050</td></tr>
+          <tr><td>Young</td><td>Female</td><td>Fire</td><td>25</td><td>25/300 ≈ 0.083</td></tr>
+          <tr><td>Young</td><td>Female</td><td>Water</td><td>25</td><td>25/300 ≈ 0.083</td></tr>
+          <tr><td>Young</td><td>Female</td><td>Grass</td><td>25</td><td>25/300 ≈ 0.083</td></tr>
+          <tr style="font-weight:700;background:#e3f2fd"><td colspan="3">Total</td><td>300</td><td>1.000</td></tr>
+        </table>
+
+        <h3 style="margin-top:14px">✏️ Part (b): P(C=Young, G=Male, T=Fire)</h3>
+        <div class="formula-box">P(Young, Male, Fire) = 30/300 = 1/10 = 0.10</div>
+        <div class="answer-box">P(Young Male Fire-type fan) = 0.10</div>
+
+        <h3 style="margin-top:14px">✏️ Part (c): P(T=Water | C=Young, G=Female)</h3>
+        <div class="formula-box">P(Young, Female) = (25+25+25)/300 = 75/300 = 0.25</div>
+        <div class="formula-box">P(Water | Young, Female) = P(Young,Female,Water) / P(Young,Female) = (25/300) / (75/300) = 25/75 = 1/3 ≈ 0.333</div>
+        <div class="answer-box">P(Water | Young Female) = 1/3 ≈ 33.3%</div>
+
+        <h3 style="margin-top:14px">✏️ Part (d): P(Young Male AND Water-type)</h3>
+        <div class="formula-box">P(Young ∩ Male ∩ Water) = 30/300 = 0.10</div>
+
+        <h3 style="margin-top:14px">✏️ Part (e): P(Young Male OR Water-type)</h3>
+        <div class="formula-box">P(Young Male) = (30+30+15)/300 = 75/300 = 0.25</div>
+        <div class="formula-box">P(Water) = (40+15+30+25)/300 = 110/300 ≈ 0.367</div>
+        <div class="formula-box">P(Young Male OR Water) = 0.25 + 0.367 − 0.10 = 0.517</div>
+        <div class="answer-box">P(Young Male OR Water) = 155/300 ≈ 0.517</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>For the ratio 4:4:2 among adult males: total ratio units = 10, each unit = 100/10 = 10 people. For 3:3:4 (adults female): total=10, each unit = 50/10 = 5.</li>
+          <li>For "young male OR water-type" don't forget to subtract the overlap (Young+Male+Water) to avoid double-counting.</li>
+          <li>The full joint table must have 2×2×3 = 12 rows (2 categories × 2 genders × 3 types).</li>
+          <li>For conditional probability, always use P(A|B) = P(A,B)/P(B) — don't divide by 300, divide by the given event's probability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHESS CPT -->
+  <div class="problem" id="p-chess">
+    <div class="prob-title">♟️ Problem 1 – Chess Players CPT (Find a and b) <span class="marks">3+3</span></div>
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Theory – CPT Rows Must Sum to 1</h3>
+        <p>In a Conditional Probability Table (CPT), for each fixed value of the parent variable, the probabilities over all values of the child variable must sum to 1. This gives you equations to solve for unknowns.</p>
+      </div>
+      <div class="solution-box">
+        <h3>✏️ Given CPT</h3>
+        <table>
+          <tr><th>Age (A)</th><th>Chess Piece (C)</th><th>P(C|A)</th></tr>
+          <tr><td>Young</td><td>Queen</td><td>a</td></tr>
+          <tr><td>Young</td><td>Knight</td><td>3a</td></tr>
+          <tr><td>Senior</td><td>Queen</td><td>2b</td></tr>
+          <tr><td>Senior</td><td>Knight</td><td>3b</td></tr>
+        </table>
+        <h3 style="margin-top:12px">✏️ Part (a): Solve for a and b</h3>
+        <div class="formula-box">Young rows: P(Queen|Young) + P(Knight|Young) = 1<br>a + 3a = 1 → 4a = 1 → <strong>a = 1/4 = 0.25</strong></div>
+        <div class="formula-box">Senior rows: P(Queen|Senior) + P(Knight|Senior) = 1<br>2b + 3b = 1 → 5b = 1 → <strong>b = 1/5 = 0.20</strong></div>
+        <div class="answer-box">a = 0.25 (1/4) | b = 0.20 (1/5)</div>
+        <h3 style="margin-top:12px">✏️ Part (b): % of Young players who like Knight</h3>
+        <div class="formula-box">P(Knight|Young) = 3a = 3 × 0.25 = 0.75 = 75%<br>Number = 40 × 0.75 = 30 young players</div>
+        <div class="answer-box">75% of Young chess players like the Knight</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Rows for the SAME parent condition must sum to 1 — don't sum across Young and Senior rows together.</li>
+          <li>a and b are independent — solve each set of rows separately.</li>
+          <li>The question asks for percentage of young players who like Knight — that's 3a = 75%, not 'a' itself.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENINGITIS -->
+  <div class="problem" id="p-meningitis">
+    <div class="prob-title">🏥 Problem 2 – Meningitis Bayes' Rule <span class="marks">4</span></div>
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Theory – Bayes' Rule for Medical Diagnosis</h3>
+        <div class="formula-box">P(Disease | Symptom) = P(Symptom | Disease) × P(Disease) / P(Symptom)</div>
+        <div class="formula-box">P(Symptom) = P(S|M)×P(M) + P(S|¬M)×P(¬M)  ← Total Probability Rule</div>
+        <p>Key insight: A rare disease can have very low posterior probability even when symptoms are specific!</p>
+      </div>
+      <div class="solution-box">
+        <h3>✏️ Given Information</h3>
+        <div class="constraint-list">
+          <div class="domain-item">P(Meningitis) = 1/10000 = 0.0001</div>
+          <div class="domain-item">P(¬Meningitis) = 0.9999</div>
+          <div class="domain-item">P(Stiff Neck | Meningitis) = 0.50</div>
+          <div class="domain-item">P(Stiff Neck | ¬Meningitis) = 0.05</div>
+        </div>
+        <h3 style="margin-top:12px">✏️ Apply Bayes' Rule</h3>
+        <div class="formula-box">Step 1: P(Stiff Neck) = P(S|M)×P(M) + P(S|¬M)×P(¬M)
+= 0.50 × 0.0001 + 0.05 × 0.9999
+= 0.00005 + 0.049995 = 0.050045</div>
+        <div class="formula-box">Step 2: P(M | Stiff Neck) = P(S|M) × P(M) / P(S)
+= (0.50 × 0.0001) / 0.050045
+= 0.00005 / 0.050045
+≈ 0.000999 ≈ 0.1%</div>
+        <div class="answer-box">P(Meningitis | Stiff Neck) ≈ 0.001 (about 0.1%) — very low despite the symptom!</div>
+        <p class="warning">⚡ Key Insight: Even though meningitis causes stiff neck 50% of the time, the disease is so RARE (1 in 10,000) that stiff neck is almost always caused by something else. This is why base rates matter enormously in medical diagnosis.</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Never ignore the base rate P(M) — most students forget to use it and get wrong answers.</li>
+          <li>P(S|M)=0.5 does NOT mean P(M|S)=0.5. These are completely different probabilities!</li>
+          <li>Always compute P(Symptom) using the total probability rule before applying Bayes'.</li>
+          <li>Show all 3 steps: (1) state knowns (2) compute P(S) (3) apply Bayes' formula.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end probability chapter -->
+</body></html>

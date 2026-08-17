@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A* Search — Exam Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fdfaf3;
+    --line: #c8dff5;
+    --ink: #1a1a2e;
+    --highlight: #ffe066;
+    --red: #e63946;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    --card: #fffef7;
+    --shadow: rgba(0,0,0,0.08);
+    --margin-line: #f4a5a5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #e8eaf0;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .notebook {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Notebook cover */
+  .cover {
+    background: #1a1a2e;
+    color: white;
+    border-radius: 12px 12px 4px 4px;
+    padding: 32px 40px;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .cover h1 { font-family: 'Caveat', cursive; font-size: 2.4rem; font-weight: 700; }
+  .cover .sub { font-size: 0.85rem; opacity: 0.6; margin-top: 4px; }
+  .cover .badge {
+    background: var(--red);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+
+  /* Notebook page */
+  .page {
+    background: var(--paper);
+    position: relative;
+    padding: 30px 40px 30px 80px;
+    border-left: 3px solid #ddd;
+    border-right: 3px solid #ddd;
+    border-bottom: 3px solid #ddd;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 6px 24px var(--shadow);
+    /* ruled lines */
+    background-image:
+      linear-gradient(var(--margin-line) 1px, transparent 1px),
+      repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        var(--line) 31px,
+        var(--line) 32px
+      );
+    background-size: 60px 100%, 100% 32px;
+    background-position: 60px 0, 0 0;
+    line-height: 1.9;
+  }
+
+  /* Section tabs */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .tab {
+    padding: 8px 20px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    border-bottom: none;
+    background: #e0ddd5;
+    color: #666;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: #ddd;
+  }
+  .tab:hover:not(.active) { background: #d5d0c8; }
+
+  /* Section content */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Heading styles — handwritten feel */
+  h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.9rem;
+    color: var(--blue);
+    margin: 24px 0 12px;
+    border-bottom: 2px dashed var(--blue);
+    padding-bottom: 4px;
+  }
+  h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--purple);
+    margin: 20px 0 8px;
+  }
+
+  p { margin-bottom: 12px; font-size: 0.97rem; }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--highlight);
+    border-left: 5px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-weight: 600;
+  }
+
+  /* Sticky note */
+  .sticky {
+    background: #fffacd;
+    border: 1px solid #f0e68c;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.12), -1px 1px 0 #e0d860;
+    padding: 14px 18px;
+    border-radius: 2px 8px 8px 2px;
+    margin: 16px 0;
+    font-size: 0.93rem;
+    position: relative;
+  }
+  .sticky::before {
+    content: '📌';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 1.2rem;
+  }
+  .sticky.blue { background: #e0f2fe; border-color: #bae6fd; box-shadow: 2px 3px 8px rgba(0,0,0,0.12), -1px 1px 0 #93c5fd; }
+  .sticky.green { background: #dcfce7; border-color: #86efac; box-shadow: 2px 3px 8px rgba(0,0,0,0.12), -1px 1px 0 #4ade80; }
+  .sticky.red { background: #fee2e2; border-color: #fca5a5; box-shadow: 2px 3px 8px rgba(0,0,0,0.12), -1px 1px 0 #f87171; }
+
+  /* Formula box */
+  .formula {
+    background: #1a1a2e;
+    color: #a5f3fc;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    padding: 16px 24px;
+    border-radius: 10px;
+    margin: 16px 0;
+    text-align: center;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .formula span.g { color: #86efac; font-weight: bold; }
+  .formula span.h { color: #fcd34d; font-weight: bold; }
+  .formula span.f { color: #f9a8d4; font-weight: bold; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  th {
+    background: #1a1a2e;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; }
+  tr:nth-child(even) td { background: #f8f7f0; }
+  tr:last-child td { border-bottom: none; }
+  tr.best td { background: #dcfce7; font-weight: 700; }
+  tr.pruned td { background: #fee2e2; text-decoration: line-through; opacity: 0.7; }
+
+  /* Step box for algorithms */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin: 10px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--blue);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+
+  /* Problem card */
+  .problem-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    box-shadow: 0 3px 12px var(--shadow);
+    position: relative;
+  }
+  .problem-card::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--red);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .problem-card.solved::before { background: var(--green); }
+  .problem-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #374151;
+  }
+
+  /* Answer highlight */
+  .answer {
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.93rem;
+  }
+  .answer strong { color: var(--green); }
+
+  /* Graph viz */
+  .graph-container {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+
+  svg text { font-family: 'Nunito', sans-serif; }
+
+  /* Search trace table */
+  .trace-step { font-size: 0.88rem; }
+  .trace-step td:first-child { font-weight: 700; color: var(--blue); }
+
+  /* Comparison boxes */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .compare-box {
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.88rem;
+  }
+  .compare-box h4 { font-weight: 800; margin-bottom: 8px; font-size: 0.95rem; }
+  .compare-box ul { padding-left: 18px; }
+  .compare-box li { margin-bottom: 4px; }
+  .cb-blue { background: #eff6ff; border: 2px solid #bfdbfe; }
+  .cb-orange { background: #fff7ed; border: 2px solid #fed7aa; }
+  .cb-green { background: #f0fdf4; border: 2px solid #bbf7d0; }
+  .cb-purple { background: #faf5ff; border: 2px solid #ddd6fe; }
+
+  /* Memory trick */
+  .memory {
+    background: linear-gradient(135deg, #fdf4ff, #ede9fe);
+    border: 2px dashed #c4b5fd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.93rem;
+  }
+  .memory::before { content: '🧠 Memory Trick: '; font-weight: 800; color: var(--purple); }
+
+  /* Scroll-to-top */
+  .toc {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .toc strong { display: block; margin-bottom: 6px; }
+  .toc a { color: var(--blue); text-decoration: none; margin-right: 14px; font-weight: 600; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* Emoji bullet */
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li { padding: 3px 0 3px 28px; position: relative; }
+  .bullet-list li::before { position: absolute; left: 0; }
+  .bullet-list.check li::before { content: '✅'; }
+  .bullet-list.cross li::before { content: '❌'; }
+  .bullet-list.star li::before { content: '⭐'; }
+  .bullet-list.arrow li::before { content: '➡️'; }
+
+  @media(max-width:600px) {
+    .page { padding: 20px 16px 20px 20px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .cover { flex-direction: column; gap: 14px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="notebook">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div>
+      <div class="sub">AI EXAM PREP · INFORMED SEARCH</div>
+      <h1>A* Search Notebook ✏️</h1>
+      <div class="sub">Complete notes + exam problem solutions</div>
+    </div>
+    <div class="badge">📅 EXAM TODAY</div>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab active" onclick="showSection('notes')">📖 Notes</div>
+    <div class="tab" onclick="showSection('problems')">🧩 Problems</div>
+    <div class="tab" onclick="showSection('cheatsheet')">⚡ Cheat Sheet</div>
+  </div>
+
+  <!-- Page -->
+  <div class="page">
+
+    <!-- ===================== NOTES ===================== -->
+    <div class="section active" id="notes">
+
+      <div class="toc">
+        <strong>📋 Quick Jump:</strong>
+        <a href="#what">What is A*?</a>
+        <a href="#formula">The Formula</a>
+        <a href="#heuristics">Heuristics</a>
+        <a href="#admissible">Admissibility</a>
+        <a href="#consistency">Consistency</a>
+        <a href="#tree-vs-graph">Tree vs Graph</a>
+        <a href="#vs-others">Compare Algorithms</a>
+      </div>
+
+      <!-- WHAT IS A* -->
+      <h2 id="what">🤖 What is A* Search?</h2>
+      <p>A* (pronounced "A-star") is a search algorithm that finds the <strong>shortest path</strong> from a start to a goal. It's like a smart GPS — it uses both <em>how far you've already traveled</em> and <em>how far you estimate you still need to go</em>.</p>
+
+      <div class="sticky">
+        Think of it this way: UCS is like looking backwards (only cares about cost so far). Greedy is like looking only forward (only cares about estimated distance to goal). <strong>A* does BOTH at once!</strong>
+      </div>
+
+      <!-- THE FORMULA -->
+      <h2 id="formula">🧮 The Core Formula</h2>
+
+      <div class="formula">
+        <span class="f">f(n)</span> = <span class="g">g(n)</span> + <span class="h">h(n)</span>
+      </div>
+
+      <table>
+        <tr><th>Symbol</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong style="color:var(--green)">g(n)</strong></td><td>Backward cost</td><td>Actual cost from start to node n</td><td>Distance already driven</td></tr>
+        <tr><td><strong style="color:var(--orange)">h(n)</strong></td><td>Heuristic (forward cost)</td><td>Estimated cost from n to goal</td><td>Straight-line distance to destination</td></tr>
+        <tr><td><strong style="color:var(--red)">f(n)</strong></td><td>Total priority</td><td>Estimated total path cost through n</td><td>GPS estimated total time</td></tr>
+      </table>
+
+      <div class="memory">
+        g = <b>G</b>one (cost already paid) &nbsp;|&nbsp; h = <b>H</b>ope (estimated future cost) &nbsp;|&nbsp; f = <b>F</b>inal estimate (sum of both)
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <h2>⚙️ How A* Works — Step by Step</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">Put the <strong>start node</strong> in a priority queue (called the <em>fringe</em>) with f = 0 + h(start).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Pop the node with the lowest f(n)</strong> from the fringe.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">If it's the <strong>goal</strong> → stop! You found the optimal path. ✅</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">Otherwise, <strong>expand</strong> the node: add all its neighbors to the fringe with their f values.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">Repeat from step 2.</div>
+        </div>
+      </div>
+
+      <div class="sticky red">
+        ⚠️ <strong>STOP when you DEQUEUE the goal, NOT when you enqueue it!</strong> This is a common exam trap. Always pop first, then check.
+      </div>
+
+      <!-- HEURISTICS -->
+      <h2 id="heuristics">💡 Heuristics</h2>
+      <p>A heuristic h(n) is an <strong>estimate</strong> of how far state n is from the goal. It's designed for the specific problem.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box cb-blue">
+          <h4>🗺️ Common Examples</h4>
+          <ul>
+            <li><strong>Manhattan distance</strong>: |x1-x2| + |y1-y2| (for grid maps)</li>
+            <li><strong>Euclidean distance</strong>: straight-line distance</li>
+            <li><strong>Misplaced tiles</strong>: number of tiles not in place (8-puzzle)</li>
+          </ul>
+        </div>
+        <div class="compare-box cb-orange">
+          <h4>🎯 What makes a GOOD heuristic?</h4>
+          <ul>
+            <li>Never overestimates the true cost (admissible)</li>
+            <li>As close to the real cost as possible</li>
+            <li>Fast to compute</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ADMISSIBILITY -->
+      <h2 id="admissible">✅ Admissible Heuristics</h2>
+
+      <div class="highlight">
+        A heuristic h is <strong>admissible</strong> if: &nbsp;<code>h(n) ≤ h*(n)</code> for all n,<br>
+        where h*(n) is the <em>true cost</em> to the nearest goal.
+      </div>
+
+      <p>In plain words: <strong>an admissible heuristic never overestimates</strong>. It's always optimistic — it thinks reaching the goal is easier than it actually is.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box cb-green">
+          <h4>✅ Admissible (Optimistic)</h4>
+          <ul>
+            <li>h(n) ≤ real cost to goal</li>
+            <li>A* Tree Search is <strong>optimal</strong></li>
+            <li>Good plans are never unfairly penalized</li>
+            <li>Example: straight-line distance on a map</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:#fff1f2;border:2px solid #fecdd3;">
+          <h4>❌ Inadmissible (Pessimistic)</h4>
+          <ul>
+            <li>h(n) > real cost to goal for some n</li>
+            <li>Optimality is <strong>NOT guaranteed</strong></li>
+            <li>Good plans get trapped on the fringe</li>
+            <li>Faster but risky!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- h^3 and h/2 question from exam -->
+      <div class="problem-card solved" data-label="EXAM QUESTION — Q6">
+        <h4>If h is admissible, is h³ admissible? Is h/2 admissible?</h4>
+        <div class="answer">
+          <strong>h³ — NOT necessarily admissible.</strong><br>
+          If h = 3 and h* = 3, then h³ = 27 > 3 = h*. That's an overestimate! So h³ can violate admissibility. ❌<br><br>
+          <strong>h/2 — YES, always admissible.</strong><br>
+          If h ≤ h* (admissible), then h/2 ≤ h/2... wait, more simply: h/2 ≤ h ≤ h*. So h/2 ≤ h*, admissible. ✅<br><br>
+          <strong>Would you prefer h/2 over h?</strong> — No! Although h/2 is admissible, it's a <em>weaker</em> heuristic. Smaller heuristics mean A* explores more nodes (closer to UCS behavior). h itself is better because it's tighter (closer to the real cost) → fewer nodes explored → faster.
+        </div>
+      </div>
+
+      <!-- CONSISTENCY -->
+      <h2 id="consistency">🔗 Consistency (for Graph Search)</h2>
+
+      <div class="highlight">
+        h is <strong>consistent</strong> if: &nbsp;<code>h(A) ≤ cost(A→C) + h(C)</code> for every arc A→C.<br>
+        This is like the <em>triangle inequality</em> for heuristics.
+      </div>
+
+      <div class="sticky blue">
+        Consistency → Admissibility (but not vice versa). If h is consistent, then A* <strong>graph search</strong> is optimal. f-values along any path never decrease with a consistent heuristic.
+      </div>
+
+      <!-- TREE VS GRAPH -->
+      <h2 id="tree-vs-graph">🌳 Tree Search vs Graph Search</h2>
+
+      <div class="compare-grid">
+        <div class="compare-box cb-blue">
+          <h4>🌳 A* Tree Search</h4>
+          <ul>
+            <li>No memory of visited states</li>
+            <li>Can revisit states (inefficient)</li>
+            <li>Optimal if h is <strong>admissible</strong></li>
+            <li>Can loop forever!</li>
+          </ul>
+        </div>
+        <div class="compare-box cb-purple">
+          <h4>🗺️ A* Graph Search</h4>
+          <ul>
+            <li>Keeps a "closed set" of expanded nodes</li>
+            <li>Never expands same state twice</li>
+            <li>Optimal if h is <strong>consistent</strong></li>
+            <li>More efficient, safer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sticky red">
+        ⚠️ A* Graph Search can give WRONG answers with only admissible (but not consistent) heuristics! It needs <strong>consistency</strong> for optimality.
+      </div>
+
+      <!-- VS OTHER ALGORITHMS -->
+      <h2 id="vs-others">⚔️ A* vs Other Search Algorithms</h2>
+
+      <table>
+        <tr><th>Algorithm</th><th>Orders by</th><th>Complete?</th><th>Optimal?</th><th>Uses Heuristic?</th></tr>
+        <tr><td>BFS</td><td>Depth (steps)</td><td>✅</td><td>Only if uniform cost</td><td>❌</td></tr>
+        <tr><td>DFS</td><td>Depth (deepest first)</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td>UCS</td><td>g(n) — backward cost</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td>Greedy</td><td>h(n) — forward cost only</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr class="best"><td>⭐ A*</td><td>f(n) = g(n) + h(n)</td><td>✅</td><td>✅ (with admissible/consistent h)</td><td>✅</td></tr>
+      </table>
+
+      <div class="memory">
+        A* = UCS + Greedy. UCS looks back. Greedy looks forward. A* does both! 🔭
+      </div>
+
+    </div>
+    <!-- end notes -->
+
+    <!-- ===================== PROBLEMS ===================== -->
+    <div class="section" id="problems">
+
+      <h2>🧩 Solved Problems from Your Sheet</h2>
+
+      <!-- PROBLEM: Heuristic Graph -->
+      <div class="problem-card solved" data-label="PROBLEM 2 — Directed Graph Search">
+        <h4>Graph: S(h=12) → A(h=8), B(h=5); A→C(h=1); B→G(h=0), C→G; edge costs given. Find solution paths for UCS, Greedy, A* Tree, A* Graph.</h4>
+
+        <div class="graph-container">
+          <svg width="420" height="260" viewBox="0 0 420 260">
+            <!-- edges -->
+            <line x1="210" y1="40" x2="80" y2="130" stroke="#64748b" stroke-width="2"/>
+            <line x1="210" y1="40" x2="340" y2="130" stroke="#64748b" stroke-width="2"/>
+            <line x1="80" y1="130" x2="160" y2="220" stroke="#64748b" stroke-width="2"/>
+            <line x1="80" y1="130" x2="340" y2="130" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5"/>
+            <line x1="340" y1="130" x2="260" y2="220" stroke="#64748b" stroke-width="2"/>
+            <line x1="160" y1="220" x2="260" y2="220" stroke="#64748b" stroke-width="2"/>
+            <!-- edge labels -->
+            <text x="130" y="78" fill="var(--red)" font-size="13" font-weight="bold">6</text>
+            <text x="280" y="78" fill="var(--red)" font-size="13" font-weight="bold">8</text>
+            <text x="98" y="188" fill="var(--red)" font-size="13" font-weight="bold">5</text>
+            <text x="195" y="128" fill="#94a3b8" font-size="12">4</text>
+            <text x="316" y="188" fill="var(--red)" font-size="13" font-weight="bold">9</text>
+            <text x="202" y="245" fill="var(--red)" font-size="13" font-weight="bold">3</text>
+            <!-- nodes -->
+            <circle cx="210" cy="40" r="30" fill="#1a1a2e" stroke="white" stroke-width="2"/>
+            <text x="210" y="36" text-anchor="middle" fill="white" font-weight="bold" font-size="13">S</text>
+            <text x="210" y="52" text-anchor="middle" fill="#93c5fd" font-size="11">h=12</text>
+            <circle cx="80" cy="130" r="30" fill="#1e40af" stroke="white" stroke-width="2"/>
+            <text x="80" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="13">A</text>
+            <text x="80" y="142" text-anchor="middle" fill="#bfdbfe" font-size="11">h=8</text>
+            <circle cx="340" cy="130" r="30" fill="#7c3aed" stroke="white" stroke-width="2"/>
+            <text x="340" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="13">B</text>
+            <text x="340" y="142" text-anchor="middle" fill="#ddd6fe" font-size="11">h=5</text>
+            <circle cx="160" cy="220" r="30" fill="#059669" stroke="white" stroke-width="2"/>
+            <text x="160" y="216" text-anchor="middle" fill="white" font-weight="bold" font-size="13">C</text>
+            <text x="160" y="232" text-anchor="middle" fill="#a7f3d0" font-size="11">h=1</text>
+            <circle cx="260" cy="220" r="30" fill="#dc2626" stroke="white" stroke-width="2"/>
+            <text x="260" y="216" text-anchor="middle" fill="white" font-weight="bold" font-size="13">G</text>
+            <text x="260" y="232" text-anchor="middle" fill="#fca5a5" font-size="11">h=0</text>
+          </svg>
+        </div>
+
+        <h3 style="margin-top:16px">a) Uniform Cost Search (UCS) — orders by g(n)</h3>
+        <table class="trace-step">
+          <tr><th>Step</th><th>Pop</th><th>g cost</th><th>Fringe after expansion</th></tr>
+          <tr><td>1</td><td>S</td><td>0</td><td>A(g=6), B(g=8)</td></tr>
+          <tr><td>2</td><td>A (lowest g=6)</td><td>6</td><td>B(g=8), C(g=11)</td></tr>
+          <tr><td>3</td><td>B (lowest g=8)</td><td>8</td><td>C(g=11), G via B(g=17)</td></tr>
+          <tr><td>4</td><td>C (lowest g=11)</td><td>11</td><td>G via B(g=17), G via C(g=14)</td></tr>
+          <tr class="best"><td>5</td><td>G via C (lowest g=14)</td><td>14</td><td>GOAL FOUND ✅</td></tr>
+        </table>
+        <div class="answer"><strong>UCS Path:</strong> S → A → C → G &nbsp;|&nbsp; <strong>Cost:</strong> 6 + 5 + 3 = 14</div>
+
+        <h3 style="margin-top:16px">b) Greedy Best-First Search — orders by h(n)</h3>
+        <table class="trace-step">
+          <tr><th>Step</th><th>Pop</th><th>h value</th><th>Fringe</th></tr>
+          <tr><td>1</td><td>S</td><td>h=12</td><td>A(h=8), B(h=5)</td></tr>
+          <tr><td>2</td><td>B (lowest h=5)</td><td>h=5</td><td>A(h=8), G(h=0)</td></tr>
+          <tr class="best"><td>3</td><td>G (lowest h=0)</td><td>h=0</td><td>GOAL ✅</td></tr>
+        </table>
+        <div class="answer"><strong>Greedy Path:</strong> S → B → G &nbsp;|&nbsp; <strong>Cost:</strong> 8 + 9 = 17 &nbsp;(NOT optimal! Fast but wrong cost)</div>
+
+        <h3 style="margin-top:16px">c) A* Tree Search — orders by f = g + h</h3>
+        <table class="trace-step">
+          <tr><th>Step</th><th>Pop</th><th>g+h=f</th><th>Fringe (f values)</th></tr>
+          <tr><td>1</td><td>S</td><td>0+12=12</td><td>A(6+8=14), B(8+5=13)</td></tr>
+          <tr><td>2</td><td>B (f=13)</td><td>8+5=13</td><td>A(f=14), G via B(17+0=17)</td></tr>
+          <tr><td>3</td><td>A (f=14)</td><td>6+8=14</td><td>G via B(f=17), C(11+1=12)... wait, C via A: g=6+5=11, f=11+1=12</td></tr>
+          <tr><td>4</td><td>C via A (f=12)</td><td>11+1=12</td><td>G via B(f=17), G via C(14+0=14)</td></tr>
+          <tr class="best"><td>5</td><td>G via C (f=14)</td><td>14+0=14</td><td>GOAL ✅</td></tr>
+        </table>
+        <div class="answer"><strong>A* Tree Path:</strong> S → A → C → G &nbsp;|&nbsp; <strong>Cost:</strong> 14 ✅ Optimal!</div>
+
+        <h3 style="margin-top:16px">d) A* Graph Search</h3>
+        <p style="font-size:0.9rem">Same as A* Tree Search here, but we also maintain a closed set. Since no node is re-expanded, the result is the same.</p>
+        <div class="answer"><strong>A* Graph Path:</strong> S → A → C → G &nbsp;|&nbsp; <strong>Cost:</strong> 14 ✅</div>
+
+        <h3 style="margin-top:16px">Follow-up Questions</h3>
+        <div class="answer">
+          <strong>Q: Is A* Graph Search guaranteed to be optimal here?</strong><br>
+          We need to check if the heuristic is <em>consistent</em>. Check triangle inequality for each edge:<br>
+          • S→A: h(S)=12 ≤ 6 + h(A)=6+8=14 ✅<br>
+          • S→B: h(S)=12 ≤ 8 + h(B)=8+5=13 ✅<br>
+          • A→C: h(A)=8 ≤ 5 + h(C)=5+1=6 ❌ (8 > 6 — inconsistent!)<br><br>
+          So h is <strong>NOT consistent</strong>. A* Graph Search is <strong>not guaranteed optimal</strong> here. A* Tree Search IS optimal since h appears admissible.<br><br>
+          <strong>Q: A* vs UCS — which prefer?</strong><br>
+          Prefer <strong>A*</strong>! Even when both are optimal, A* explores fewer nodes because the heuristic guides it. UCS wastes effort exploring in all directions.<br><br>
+          <strong>Q: If you must pick ONE of the four?</strong><br>
+          Pick <strong>A* Tree Search</strong> — optimal (h is admissible) and more efficient than UCS. Greedy isn't optimal. A* Graph not guaranteed optimal here.
+        </div>
+      </div>
+
+      <!-- PROBLEM 6: Admissible heuristics -->
+      <div class="problem-card solved" data-label="PROBLEM 6 — Admissibility">
+        <h4>Suppose h is admissible. Is h³ admissible? Is h/2 admissible? Would you prefer them over h?</h4>
+        <div class="answer">
+          <strong>h³: NOT necessarily admissible.</strong><br>
+          Counterexample: h=3, h*=3. Then h³=27 > h*=3. Overestimates → breaks admissibility. ❌<br><br>
+          <strong>h/2: Always admissible.</strong><br>
+          Since h ≤ h*, dividing both sides by 2: h/2 ≤ h*/2 ≤ h*. So h/2 ≤ h*. ✅<br><br>
+          <strong>Preference:</strong> Even though h/2 is admissible, prefer h over h/2.<br>
+          Reason: h is a tighter (larger but still ≤ h*) estimate → A* with h expands fewer nodes → faster. h/2 is "too optimistic" — farther from the truth → more node expansions.
+        </div>
+      </div>
+
+      <!-- PROBLEM: Simulated Annealing -->
+      <div class="problem-card solved" data-label="PROBLEM — Simulated Annealing Q2">
+        <h4>Maximization. T = 100 - 10t. At time t, at node P: E(P)=20, neighbor Q: E(Q)=15. RNG=0.56</h4>
+
+        <div class="answer">
+          <strong>(a) Energy gap and is Q better/worse?</strong><br>
+          ΔE = E(Q) - E(P) = 15 - 20 = <strong>-5</strong><br>
+          Since we're maximizing, Q has LOWER energy → Q is a <strong>worse</strong> neighbor. ❌<br><br>
+
+          <strong>(b) At t=5, will we accept Q?</strong><br>
+          T = 100 - 10(5) = <strong>50</strong><br>
+          Since Q is worse (ΔE = -5 &lt; 0), we accept with probability: P = e^(ΔE/T) = e^(-5/50) = e^(-0.1) ≈ <strong>0.905</strong><br>
+          RNG = 0.56 &lt; 0.905 → <strong>YES, accept Q!</strong> ✅<br>
+          (We accept bad moves sometimes to escape local optima — that's the whole point of SA!)<br><br>
+
+          <strong>(c) At t → ∞, which neighbor selected?</strong><br>
+          As t→∞, T→-∞ (if T=100-10t). Temperature becomes very negative or drops to 0 (depending on schedule). In standard SA, T→0 means e^(ΔE/T)→0 for bad moves. So <strong>only good neighbors</strong> (m good neighbors out of n bad ones) get selected. At t=∞, algorithm becomes purely greedy — picks the best neighbor always.
+        </div>
+      </div>
+
+      <!-- PROBLEM: Simulated Annealing graph -->
+      <div class="problem-card solved" data-label="PROBLEM — Simulated Annealing Q4 (Minimization)">
+        <h4>S(E=10) with neighbors A(E=15,RNG=0.88), B(E=20,RNG=0.67), C(E=8,RNG=0.45), D(E=4,RNG=0.20). T=10-3t. Which node selected first and at what timestep?</h4>
+        <div class="answer">
+          Neighbors explored alphabetically: A at t=0, B at t=1, C at t=2, D at t=3<br><br>
+          <strong>This is MINIMIZATION</strong> — so ΔE = E(neighbor) - E(current). "Better" means lower energy.<br><br>
+
+          <strong>t=0, T=10, check A (E=15):</strong><br>
+          ΔE = 15-10 = +5 (worse, energy goes UP in minimization)<br>
+          P = e^(-ΔE/T) = e^(-5/10) = e^(-0.5) ≈ 0.607<br>
+          RNG=0.88 > 0.607 → <strong>Reject A</strong> ❌<br><br>
+
+          <strong>t=1, T=7, check B (E=20):</strong><br>
+          ΔE = 20-10 = +10 (worse)<br>
+          P = e^(-10/7) ≈ e^(-1.43) ≈ 0.239<br>
+          RNG=0.67 > 0.239 → <strong>Reject B</strong> ❌<br><br>
+
+          <strong>t=2, T=4, check C (E=8):</strong><br>
+          ΔE = 8-10 = -2 (better! lower energy)<br>
+          Since C is better (ΔE &lt; 0), ALWAYS accept!<br>
+          RNG=0.45 — doesn't matter, accept automatically. → <strong>Accept C at t=2</strong> ✅<br><br>
+
+          <strong>Answer: Node C is selected first, at timestep t=2.</strong>
+        </div>
+      </div>
+
+    </div>
+    <!-- end problems -->
+
+    <!-- ===================== CHEAT SHEET ===================== -->
+    <div class="section" id="cheatsheet">
+
+      <h2>⚡ Quick Cheat Sheet</h2>
+
+      <div class="sticky" style="font-size:1.05rem; padding:16px 20px;">
+        <strong>THE GOLDEN FORMULA:</strong> f(n) = g(n) + h(n)<br>
+        g = cost so far &nbsp;|&nbsp; h = estimated cost to goal &nbsp;|&nbsp; f = total priority
+      </div>
+
+      <h3>📌 Key Rules to Remember</h3>
+      <ul class="bullet-list check">
+        <li>A* is optimal if h is <strong>admissible</strong> (Tree Search) or <strong>consistent</strong> (Graph Search)</li>
+        <li>Admissible = h(n) ≤ true cost h*(n) — NEVER overestimates</li>
+        <li>Consistent = h(A) ≤ cost(A→C) + h(C) — triangle inequality</li>
+        <li>Consistent → Admissible (but not vice versa)</li>
+        <li>Stop when you <strong>DEQUEUE</strong> goal (not when you enqueue!)</li>
+        <li>Graph Search uses a closed set — never expands same state twice</li>
+        <li>h=0 turns A* into UCS</li>
+        <li>h=h* (perfect) makes A* expand minimum nodes</li>
+      </ul>
+
+      <ul class="bullet-list cross" style="margin-top:8px">
+        <li>h³ is NOT necessarily admissible even if h is</li>
+        <li>Greedy is NOT optimal (only uses h, ignores g)</li>
+        <li>A* Graph Search is NOT optimal if h is only admissible but not consistent</li>
+        <li>Don't stop at enqueue — always dequeue first!</li>
+      </ul>
+
+      <h3>🔥 Simulated Annealing Quick Facts</h3>
+      <table>
+        <tr><th>Concept</th><th>Detail</th></tr>
+        <tr><td>Accept better moves?</td><td>Always ✅</td></tr>
+        <tr><td>Accept worse moves?</td><td>With probability e^(ΔE/T) where ΔE = E(new)-E(current)</td></tr>
+        <tr><td>High temperature T</td><td>More likely to accept bad moves (explore)</td></tr>
+        <tr><td>Low temperature T</td><td>Rarely accepts bad moves (exploit)</td></tr>
+        <tr><td>T → 0</td><td>Becomes pure hill climbing</td></tr>
+        <tr><td>ΔE for maximization</td><td>ΔE = E(neighbor) - E(current). Positive = better</td></tr>
+        <tr><td>ΔE for minimization</td><td>ΔE = E(neighbor) - E(current). Negative = better</td></tr>
+      </table>
+
+      <h3>⚔️ Algorithm Comparison</h3>
+      <table>
+        <tr><th>Algorithm</th><th>Priority</th><th>Optimal?</th><th>Complete?</th></tr>
+        <tr><td>BFS</td><td>Shallowest node</td><td>Only if uniform cost</td><td>✅</td></tr>
+        <tr><td>DFS</td><td>Deepest node</td><td>❌</td><td>❌</td></tr>
+        <tr><td>UCS</td><td>g(n)</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Greedy</td><td>h(n)</td><td>❌</td><td>❌</td></tr>
+        <tr class="best"><td>A* Tree</td><td>g(n)+h(n)</td><td>✅ if h admissible</td><td>✅</td></tr>
+        <tr class="best"><td>A* Graph</td><td>g(n)+h(n)</td><td>✅ if h consistent</td><td>✅</td></tr>
+      </table>
+
+      <h3>🌡️ Hill Climbing Variants</h3>
+      <div class="compare-grid">
+        <div class="compare-box cb-blue">
+          <h4>Random Restart Hill Climbing (k times)</h4>
+          <ul>
+            <li>Runs hill climbing k times from random starts</li>
+            <li>Each run is independent</li>
+            <li>Keeps the best result found</li>
+          </ul>
+        </div>
+        <div class="compare-box cb-purple">
+          <h4>Local Beam Search (beam=k)</h4>
+          <ul>
+            <li>Keeps k states simultaneously</li>
+            <li>States share information with each other</li>
+            <li>If k=1 → same as hill climbing!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sticky green">
+        <strong>Sideways moves in hill climbing (8-queens):</strong> Allowing moves to equal-valued successors when no improvement is found can help escape "shoulders" (flat plateaus). It improves success rate but risks infinite loops on flat areas. Usually combined with a limit on sideways moves allowed.
+      </div>
+
+    </div>
+    <!-- end cheatsheet -->
+
+  </div><!-- end page -->
+</div><!-- end notebook -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

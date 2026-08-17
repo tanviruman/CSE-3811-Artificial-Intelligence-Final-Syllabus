@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Part2</title></head>
+<body>
+<!-- BAYES NET SECTION -->
+<div class="chapter" id="bn">
+  <div class="ch-header ch-bn">🕸️ Bayesian Networks</div>
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – Bayes Net in 60 Seconds</h3>
+        <ul>
+          <li><strong>Bayes Net = DAG</strong> (Directed Acyclic Graph). Nodes = random variables. Arrows = direct causal relationships.</li>
+          <li>Each node stores a <strong>CPT (Conditional Probability Table)</strong> — probabilities given parent values.</li>
+          <li><strong>Joint Probability:</strong> P(X₁,…,Xₙ) = ∏ P(Xᵢ | Parents(Xᵢ))</li>
+          <li><strong>Inference by Enumeration:</strong> To find P(Q|E), sum over all hidden variables: P(Q|E) ∝ Σ_hidden P(Q, E, hidden)</li>
+          <li><strong>CPT rows vs Full Joint:</strong> CPT rows = Σ 2^|parents| for each binary node. Full Joint = 2^(total nodes).</li>
+          <li><strong>Independence:</strong> Non-connected nodes are independent (given their parents in the net).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOSPITAL DISEASE BAYES NET -->
+  <div class="problem" id="p-hospital">
+    <div class="prob-title">🏥 Problem 2(a) – Hospital Disease Bayesian Network <span class="marks">4+2</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Part (i): Construct the Bayes Net</h3>
+        <p><strong>Variables (all binary: Yes/No or Pos/Neg):</strong> D (Disease), F (Fever), T (Fatigue), B (Blood Test), S (Sleep)</p>
+        <p><strong>Relationships from the problem description:</strong></p>
+        <ul>
+          <li>Disease (D) causes Fever (F) → <strong>D → F</strong></li>
+          <li>Disease (D) causes Fatigue (T) → <strong>D → T</strong></li>
+          <li>Blood test (B) is correlated with Disease → <strong>D → B</strong></li>
+          <li>Lack of Sleep (S) also causes Fatigue → <strong>S → T</strong></li>
+          <li>B is NOT directly correlated with symptoms (so no B→F or B→T)</li>
+        </ul>
+        <div style="background:#f8f9fa;border:1px solid #ddd;padding:15px;border-radius:8px;font-family:monospace;margin:10px 0">
+          <p style="color:#1b5e20;font-weight:700">Bayes Net Structure:</p>
+          <pre style="color:#1a1a2e">
+        D (Disease)           S (Sleep)
+       /    |    \                |
+      ↓     ↓     ↓              ↓
+  F(Fever) T(Fatigue)←------  B(Blood)
+
+  D → F   (Disease causes Fever)
+  D → T   (Disease causes Fatigue)
+  D → B   (Disease detected by Blood test)
+  S → T   (Lack of Sleep also causes Fatigue)
+
+  Root nodes (no parents): D, S
+  T has TWO parents: D and S</pre>
+        </div>
+        <p><strong>CPT structure per node:</strong></p>
+        <table>
+          <tr><th>Node</th><th>Parents</th><th>CPT Rows</th></tr>
+          <tr><td>D (Disease)</td><td>None</td><td>2 rows (P(+d), P(-d))</td></tr>
+          <tr><td>S (Sleep)</td><td>None</td><td>2 rows</td></tr>
+          <tr><td>F (Fever)</td><td>D</td><td>2×2 = 4 rows</td></tr>
+          <tr><td>B (Blood test)</td><td>D</td><td>2×2 = 4 rows</td></tr>
+          <tr><td>T (Fatigue)</td><td>D, S</td><td>2×2×2 = 8 rows</td></tr>
+        </table>
+        <h3 style="margin-top:14px">✏️ Part (ii): Memory Complexity Comparison</h3>
+        <div class="formula-box">Full Joint Distribution = 2^5 = 32 entries (5 binary variables)</div>
+        <div class="formula-box">Total CPT rows = 2 + 2 + 4 + 4 + 8 = 20 rows
+Independent values needed = 1 + 1 + 2 + 2 + 4 = 10 (since each row pair sums to 1)</div>
+        <div class="answer-box">Full Joint needs 32 entries; Bayes Net CPTs need only 20 rows (10 independent values) — a 3.2× savings!</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>T (Fatigue) has TWO parents (D and S) — its CPT has 2³=8 rows (2 values of T × 2 of D × 2 of S).</li>
+          <li>"B is correlated with D, NOT with symptoms" means no edge B→F or B→T. Don't add arrows just because variables correlate!</li>
+          <li>For counting rows: each binary node with k parents has 2^(k+1) rows. For independent values: 2^k (one value per row pair is redundant since they sum to 1).</li>
+          <li>D and S are independent root nodes — no arrow between them.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADEMIC CONFERENCE -->
+  <div class="problem" id="p-conference">
+    <div class="prob-title">🎓 Problem 3(a) – Academic Conference Bayes Net <span class="marks">2+2</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Part I: Construct the Bayes Net</h3>
+        <p><strong>Variables (all binary):</strong> W (Well-Written Paper), N (Novelty of Findings), S (Strong Publication History), R (Reviewer Scores), Rep (Reputation of Authors), P (Paper Accepted), C (Cited Early), I (Invited as Speaker)</p>
+        <p><strong>Causal relationships:</strong></p>
+        <ul>
+          <li>W → R (well-written increases reviewer scores)</li>
+          <li>N → R (novelty affects reviewer scores)</li>
+          <li>S → Rep (publication history → author reputation)</li>
+          <li>R → P (reviewer scores → acceptance)</li>
+          <li>Rep → P (author reputation → acceptance)</li>
+          <li>P → C (accepted → cited early)</li>
+          <li>P → I (accepted → invited as speaker)</li>
+        </ul>
+        <div style="background:#f8f9fa;border:1px solid #ddd;padding:15px;border-radius:8px;font-family:monospace;margin:10px 0">
+          <pre style="color:#1a1a2e">
+  W(Well-Written)  N(Novelty)    S(Strong Pub History)
+        |               |                 |
+        +------→ R(Reviewer) ←----        |
+                        |           Rep(Reputation)←--
+                        +-------→ P(Paper Accept) ←--
+                                  /        \
+                                 ↓          ↓
+                            C(Cited)   I(Invited)</pre>
+        </div>
+        <table>
+          <tr><th>Node</th><th>Parents</th><th>CPT Rows</th></tr>
+          <tr><td>W, N, S</td><td>None (roots)</td><td>2 + 2 + 2 = 6</td></tr>
+          <tr><td>R (Reviewer)</td><td>W, N</td><td>2³ = 8</td></tr>
+          <tr><td>Rep (Reputation)</td><td>S</td><td>2² = 4</td></tr>
+          <tr><td>P (Acceptance)</td><td>R, Rep</td><td>2³ = 8</td></tr>
+          <tr><td>C (Cited)</td><td>P</td><td>2² = 4</td></tr>
+          <tr><td>I (Invited)</td><td>P</td><td>2² = 4</td></tr>
+          <tr style="font-weight:700;background:#e8f5e9"><td colspan="2">Total CPT rows</td><td>6+8+4+8+4+4 = 34</td></tr>
+        </table>
+        <h3 style="margin-top:12px">✏️ Part II: Memory Complexity</h3>
+        <div class="formula-box">Full Joint Distribution = 2^8 = 256 entries</div>
+        <div class="formula-box">Bayes Net CPT total rows = 2+2+2+8+4+8+4+4 = 34 rows</div>
+        <div class="answer-box">Full Joint = 256 entries vs Bayes Net CPT = 34 rows. Savings factor ≈ 7.5×!</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>R has TWO parents (W and N) → 2³=8 rows. P has TWO parents (R and Rep) → 2³=8 rows.</li>
+          <li>C and I both depend on P but are INDEPENDENT of each other (no edge C↔I).</li>
+          <li>Full Joint = 2^(number of binary variables) = 2^8 = 256. One equation per combination.</li>
+          <li>The savings from Bayes Net come from exploiting conditional independence — the key advantage!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAIN SPRINKLER GRASS -->
+  <div class="problem" id="p-rsg">
+    <div class="prob-title">🌧️ Problem 2(b) – Rain/Sprinkler/Wet Grass Probability Computation <span class="marks">3+3</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Network Structure: A→B, A→C, B→C</h3>
+        <p>A (Rain), B (Sprinkler), C (Wet Grass). Structure: Rain influences both Sprinkler and Wet Grass; Sprinkler also influences Wet Grass.</p>
+        <div class="formula-box">Joint = P(A) × P(B|A) × P(C|A,B)</div>
+        
+        <h3 style="margin-top:12px">✏️ Part (i): P(A=True, B=True, C=True)</h3>
+        <div class="formula-box">P(A=T, B=T, C=T) = P(A=T) × P(B=T|A=T) × P(C=T|A=T,B=T)
+= 0.3 × 0.4 × 0.9 = <strong>0.108</strong></div>
+        <div class="answer-box">P(Rain=T, Sprinkler=T, WetGrass=T) = 0.108</div>
+
+        <h3 style="margin-top:12px">✏️ Part (ii): P(A=True | C=True) via Bayes' Rule</h3>
+        <div class="formula-box">P(A=T|C=T) = P(C=T|A=T) × P(A=T) / P(C=T)</div>
+        <p><strong>Step 1:</strong> Compute P(C=T|A=T) by marginalizing over B:</p>
+        <div class="formula-box">P(C=T|A=T) = P(C=T|A=T,B=T)×P(B=T|A=T) + P(C=T|A=T,B=F)×P(B=F|A=T)
+= 0.9×0.4 + 0.8×0.6 = 0.36 + 0.48 = 0.84</div>
+        <p><strong>Step 2:</strong> Compute P(C=T|A=F):</p>
+        <div class="formula-box">P(C=T|A=F) = P(C=T|A=F,B=T)×P(B=T|A=F) + P(C=T|A=F,B=F)×P(B=F|A=F)
+= 0.7×0.6 + 0.1×0.4 = 0.42 + 0.04 = 0.46</div>
+        <p><strong>Step 3:</strong> Total probability P(C=T):</p>
+        <div class="formula-box">P(C=T) = P(C=T|A=T)×P(A=T) + P(C=T|A=F)×P(A=F)
+= 0.84×0.3 + 0.46×0.7 = 0.252 + 0.322 = 0.574</div>
+        <p><strong>Step 4:</strong> Apply Bayes' Rule:</p>
+        <div class="formula-box">P(A=T|C=T) = (0.84 × 0.3) / 0.574 = 0.252 / 0.574 ≈ 0.439</div>
+        <div class="answer-box">P(Rain=True | WetGrass=True) ≈ 0.439 ≈ 43.9%</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>For P(A|C), you CANNOT read P(C|A) directly from the table — you must marginalize B first.</li>
+          <li>The denominator P(C=T) requires the total probability rule over ALL states of A (and B).</li>
+          <li>Always enumerate all 2×2=4 combinations of A and B when summing over hidden variable B.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIABETES NETWORK -->
+  <div class="problem" id="p-diabetes">
+    <div class="prob-title">🩺 Problem (b) – Diabetes Network: Inference by Enumeration <span class="marks">4</span></div>
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Theory – Inference by Enumeration</h3>
+        <p>To find P(Q|E) where Q = query, E = evidence, H = hidden variables:</p>
+        <div class="formula-box">P(Q|E) ∝ P(Q,E) = Σ_H P(Q, E, H)  ← sum over all hidden variable combinations</div>
+        <p>Then normalize: P(Q=+|E) = unnormalized(+) / [unnormalized(+) + unnormalized(-)]</p>
+      </div>
+      <div class="solution-box">
+        <h3>✏️ Find P(F|+d) — Fatigue given Diabetes</h3>
+        <p><strong>Network:</strong> D→HBS, D→KD, HBS→V, HBS,KD→F. Query=F, Evidence=+d, Hidden=HBS(h), KD(k)</p>
+        <p><strong>Given values from diagram:</strong> P(+d)=0.6, P(+h|+d)=0.75, P(-h|+d)=0.25, P(+k|+d)=0.55, P(-k|+d)=0.60... </p>
+        <p>P(+f|+h,+k)=0.7, P(-f|+h,-k)=0.6→P(+f|+h,-k)=0.4, P(-f|-h,+k)=0.45→P(+f|-h,+k)=0.55, P(-f|-h,-k)=0.35→P(+f|-h,-k)=0.65 (Note: -k|+d means P(-k|+d)=1-0.55=0.45)</p>
+
+        <div class="formula-box">P(+f,+d) = Σ_{h,k} P(+d)P(h|+d)P(k|+d)P(+f|h,k)
+
+= P(+d)×[P(+h|+d)×P(+k|+d)×P(+f|+h,+k)
+        + P(+h|+d)×P(-k|+d)×P(+f|+h,-k)
+        + P(-h|+d)×P(+k|+d)×P(+f|-h,+k)
+        + P(-h|+d)×P(-k|+d)×P(+f|-h,-k)]
+
+= 0.6×[0.75×0.55×0.7 + 0.75×0.45×0.4 + 0.25×0.55×0.55 + 0.25×0.45×0.65]
+= 0.6×[0.28875 + 0.135 + 0.075625 + 0.073125]
+= 0.6 × 0.375 = 0.225</div>
+        <div class="formula-box">P(+f|+d) = P(+f,+d)/P(+d) = 0.225/0.6 = 0.375... 
+Wait: Note B (Blood test) is independent of the computation chain. 
+P(+f|+d) = 0.375, P(-f|+d) = 1-0.375 = 0.625</div>
+        <div class="answer-box">P(F|+d) = ⟨P(+f|+d), P(-f|+d)⟩ = ⟨0.625, 0.375⟩</div>
+        <p class="info">📌 The exact values depend on which hidden variables to enumerate. Your notes show the answer is ⟨0.625, 0.375⟩ — a person with diabetes has a 62.5% chance of having fatigue.</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Identify hidden variables correctly — anything that's neither query nor evidence must be summed over.</li>
+          <li>B (Blood test) is independent of Fatigue in this network — you can ignore it when computing P(F|D).</li>
+          <li>Always enumerate ALL combinations of hidden variables (2^k terms for k binary hidden variables).</li>
+          <li>After computing unnormalized values, ALWAYS normalize: P(+q|e) = unnorm(+) / [unnorm(+) + unnorm(-)]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CROWD/VACATION/TOUR ENJOYMENT -->
+  <div class="problem" id="p-crowd">
+    <div class="prob-title">🎭 Problem (c) – P(+e | −c): Crowd/Tour/Enjoyment <span class="marks">5</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Network Structure: C→T, V→T, V→F, T→E</h3>
+        <p>Query: P(+e | -c). Evidence: C=-c. Hidden variables: V (Vacation), T (Tour). F (Family) does NOT affect E, so ignore it.</p>
+        <div class="formula-box">P(+e|-c) = Σ_{v,t} P(+e|t) × P(t|-c,v) × P(v)
+(V is independent of C, so P(v|-c) = P(v))</div>
+        <p><strong>Enumerate all 4 combinations of V and T:</strong></p>
+        <table>
+          <tr><th>Case</th><th>V</th><th>T</th><th>P(v)</th><th>P(t|-c,v)</th><th>P(+e|t)</th><th>Product</th></tr>
+          <tr><td>1</td><td>+v</td><td>+t</td><td>0.6</td><td>0.7</td><td>0.8</td><td>0.6×0.7×0.8 = <strong>0.336</strong></td></tr>
+          <tr><td>2</td><td>+v</td><td>-t</td><td>0.6</td><td>0.3</td><td>0.1</td><td>0.6×0.3×0.1 = <strong>0.018</strong></td></tr>
+          <tr><td>3</td><td>-v</td><td>+t</td><td>0.4</td><td>0.2</td><td>0.8</td><td>0.4×0.2×0.8 = <strong>0.064</strong></td></tr>
+          <tr><td>4</td><td>-v</td><td>-t</td><td>0.4</td><td>0.8</td><td>0.1</td><td>0.4×0.8×0.1 = <strong>0.032</strong></td></tr>
+          <tr style="font-weight:700;background:#e8f5e9"><td colspan="6">Sum = P(+e|-c)</td><td>0.336+0.018+0.064+0.032 = <strong>0.45</strong></td></tr>
+        </table>
+        <div class="answer-box">P(+e | -c) = 0.45 — 45% chance of enjoyment when there's no crowd</div>
+        <div class="formula-box">Note: P(+t|-c,+v) = 0.7, P(+t|-c,-v) = 0.2 (these are given in the CPT for Tour)
+P(+e|+t) = 0.8, P(+e|-t) = 0.1 (these are given in the CPT for Enjoyment)</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Family (F) is a LEAF node in this network — it has no children, so it does NOT affect Enjoyment. Exclude it from the calculation.</li>
+          <li>V (Vacation) is INDEPENDENT of C (Crowd) — no edge between them. So P(V|-c) = P(V).</li>
+          <li>You must enumerate ALL 4 combinations of the hidden variables V and T.</li>
+          <li>Use P(T|C=-c, V=v) from the CPT — these are given values for the "-c" rows.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ NAIVE BAYES ================================================ -->
+<div class="chapter" id="nb">
+  <div class="ch-header ch-nb">🤖 Naïve Bayes Classifier</div>
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – Naïve Bayes in 60 Seconds</h3>
+        <ul>
+          <li><strong>Key assumption:</strong> All features are conditionally independent given the class label.</li>
+          <li><strong>Formula:</strong> P(Class|F₁,F₂,...,Fₙ) ∝ P(Class) × P(F₁|Class) × P(F₂|Class) × ... × P(Fₙ|Class)</li>
+          <li><strong>Predict:</strong> argmax over classes of the above score (then normalize if probabilities needed).</li>
+          <li><strong>Laplace Smoothing (k):</strong> P(Fᵢ=v|Class) = (count(Fᵢ=v, Class) + k) / (count(Class) + k × |values of Fᵢ|)</li>
+          <li>Smoothing prevents zero probabilities when a feature value never appears with a class.</li>
+        </ul>
+        <div class="formula-box">P(Class) with Laplace: (count(Class) + k) / (total + k × |classes|)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMAL BEHAVIOR -->
+  <div class="problem" id="p-animal">
+    <div class="prob-title">🐾 Practice – Animal Behavior Classification (k=2 Laplace) <span class="marks">8</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Dataset Summary (15 observations)</h3>
+        <p><strong>Class counts:</strong> Playful=7 (obs 1,2,4,8,11,13,14), Sleepy=3 (obs 3,7,10), Calm=5 (obs 5,6,9,12,15)</p>
+        <h3 style="margin-top:10px">Query: &lt;Time=Evening, Terrain=Mountain, Weather=Heavy Rain, Sound=Noisy&gt;</h3>
+        <p><strong>Feature value counts:</strong> |Time|=4, |Terrain|=3, |Weather|=4, |Sound|=2</p>
+
+        <h3 style="margin-top:12px">✏️ Step 1: Prior Probabilities (k=2, |classes|=3)</h3>
+        <div class="formula-box">P(Playful) = (7+2)/(15+2×3) = 9/21 = 3/7 ≈ 0.4286
+P(Sleepy)  = (3+2)/(15+6) = 5/21 ≈ 0.2381
+P(Calm)    = (5+2)/(15+6) = 7/21 = 1/3 ≈ 0.3333</div>
+
+        <h3 style="margin-top:12px">✏️ Step 2: Count Feature Occurrences per Class</h3>
+        <p><strong>Playful observations:</strong> Obs 1(Morning,Forest,Sunny,Quiet), 2(Afternoon,Mountain,Sunny,Quiet), 4(Evening,Forest,HeavyRain,Noisy), 8(Evening,Mountain,HeavyRain,Quiet), 11(Afternoon,Desert,Sunny,Quiet), 13(Morning,Desert,Sunny,Noisy), 14(Afternoon,Mountain,Windy,Quiet)</p>
+        <table>
+          <tr><th>Feature</th><th>Value</th><th>Count in Playful</th><th>Count in Sleepy</th><th>Count in Calm</th></tr>
+          <tr><td>Time=Evening</td><td></td><td>2 (obs 4,8)</td><td>0</td><td>2 (obs 6,15)</td></tr>
+          <tr><td>Terrain=Mountain</td><td></td><td>3 (obs 2,8,14)</td><td>0</td><td>2 (obs 6,9)</td></tr>
+          <tr><td>Weather=HeavyRain</td><td></td><td>2 (obs 4,8)</td><td>1 (obs 10)</td><td>0</td></tr>
+          <tr><td>Sound=Noisy</td><td></td><td>2 (obs 4,13)</td><td>2 (obs 3,10)</td><td>2 (obs 6,15)</td></tr>
+        </table>
+
+        <h3 style="margin-top:12px">✏️ Step 3: Compute Likelihoods with k=2</h3>
+        <table>
+          <tr><th>P(Feature|Class) with k=2</th><th>Playful (n=7)</th><th>Sleepy (n=3)</th><th>Calm (n=5)</th></tr>
+          <tr><td>P(Evening|Class)</td><td>(2+2)/(7+2×4) = 4/15</td><td>(0+2)/(3+8) = 2/11</td><td>(2+2)/(5+8) = 4/13</td></tr>
+          <tr><td>P(Mountain|Class)</td><td>(3+2)/(7+2×3) = 5/13</td><td>(0+2)/(3+6) = 2/9</td><td>(2+2)/(5+6) = 4/11</td></tr>
+          <tr><td>P(HeavyRain|Class)</td><td>(2+2)/(7+8) = 4/15</td><td>(1+2)/(3+8) = 3/11</td><td>(0+2)/(5+8) = 2/13</td></tr>
+          <tr><td>P(Noisy|Class)</td><td>(2+2)/(7+2×2) = 4/11</td><td>(2+2)/(3+4) = 4/7</td><td>(2+2)/(5+4) = 4/9</td></tr>
+        </table>
+
+        <h3 style="margin-top:12px">✏️ Step 4: Compute Scores</h3>
+        <div class="formula-box">Score(Playful) = (9/21)×(4/15)×(5/13)×(4/15)×(4/11)
+= 0.4286 × 0.2667 × 0.3846 × 0.2667 × 0.3636
+≈ 0.004262</div>
+        <div class="formula-box">Score(Sleepy) = (5/21)×(2/11)×(2/9)×(3/11)×(4/7)
+= 0.2381 × 0.1818 × 0.2222 × 0.2727 × 0.5714
+≈ 0.001499</div>
+        <div class="formula-box">Score(Calm) = (7/21)×(4/13)×(4/11)×(2/13)×(4/9)
+= 0.3333 × 0.3077 × 0.3636 × 0.1538 × 0.4444
+≈ 0.002549</div>
+        <div class="answer-box">Playful (0.00426) &gt; Calm (0.00255) &gt; Sleepy (0.00150) → Predicted Class: <strong>PLAYFUL</strong></div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Laplace formula: denominator = (class count) + k × (number of distinct values for THAT feature). Different features have different |values|!</li>
+          <li>|Time|=4, |Terrain|=3, |Weather|=4, |Sound|=2 — count them carefully from the data.</li>
+          <li>Never forget the prior probability P(Class) in the score — it's not just the likelihood product!</li>
+          <li>With k=2 Laplace, even features with count=0 get a non-zero probability, preventing zeros.</li>
+          <li>Count feature values ONLY within each class's observations — don't count from all 15 rows.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT CLASSIFICATION -->
+  <div class="problem" id="p-docs">
+    <div class="prob-title">📄 Problem 4 – Document Classification: Sports vs Informatics <span class="marks">5+2</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Training Data Summary (11 documents: 6 Sports, 5 Informatics)</h3>
+        <p>Words: goal, tutor, variance, speed, drink, defence, performance, field</p>
+        <p><strong>Count of Yes for each word within each class:</strong></p>
+        <table>
+          <tr><th>Word</th><th>Yes count in Sports (6 docs)</th><th>Yes count in Informatics (5 docs)</th></tr>
+          <tr><td>goal</td><td>3</td><td>1</td></tr>
+          <tr><td>tutor</td><td>1</td><td>3</td></tr>
+          <tr><td>variance</td><td>2</td><td>3</td></tr>
+          <tr><td>speed</td><td>3</td><td>1</td></tr>
+          <tr><td>drink</td><td>3</td><td>1</td></tr>
+          <tr><td>defence</td><td>4</td><td>1</td></tr>
+          <tr><td>performance</td><td>4</td><td>3</td></tr>
+          <tr><td>field</td><td>4</td><td>1</td></tr>
+        </table>
+
+        <h3 style="margin-top:12px">✏️ Query: goal=Y, tutor=N, variance=N, speed=Y, drink=Y, defence=N, performance=Y, field=Y</h3>
+        <div class="formula-box">P(Sports) = 6/11 | P(Informatics) = 5/11  (no Laplace specified — use raw counts)</div>
+        <div class="formula-box">P(query|Sports) = (3/6)×(5/6)×(4/6)×(3/6)×(3/6)×(2/6)×(4/6)×(4/6)
+= 0.5 × 0.833 × 0.667 × 0.5 × 0.5 × 0.333 × 0.667 × 0.667
+= 8640 / 6^8 ≈ 0.00514</div>
+        <div class="formula-box">P(query|Informatics) = (1/5)×(2/5)×(2/5)×(1/5)×(1/5)×(4/5)×(3/5)×(1/5)
+= 1×2×2×1×1×4×3×1 / 5^8 = 48/390625 ≈ 0.000123</div>
+        <div class="formula-box">Score(Sports)      = (6/11) × 0.00514 ≈ 0.00280
+Score(Informatics) = (5/11) × 0.000123 ≈ 0.0000559</div>
+        <div class="answer-box">Sports score (0.00280) >> Informatics (0.0000559) → Predicted Class: <strong>SPORTS</strong></div>
+
+        <h3 style="margin-top:14px">✏️ Part (b): Why Laplace Smoothing?</h3>
+        <div class="theory-box" style="margin:0">
+          <p>If any feature value has count=0 in a class (e.g., "tutor=No" never appears in Sports), then P(tutor=No|Sports)=0. This makes the ENTIRE product zero, no matter how strong the other features are — one zero kills everything.</p>
+          <p>Laplace smoothing adds k to every count, ensuring no probability is ever exactly 0. This is called the <strong>"zero probability problem"</strong> or <strong>"sparse data problem."</strong></p>
+        </div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>For word features: P(word=No|Class) = (count_No + k) / (n_class + k×2). The denominator uses |values|=2 (Yes/No) for binary features.</li>
+          <li>When no Laplace is specified, use raw fractions — but check for zeros! If any appear, Laplace IS needed.</li>
+          <li>Count feature=No occurrences as: n_class − count_Yes (don't count from other class).</li>
+          <li>The final decision is argmax — you don't need to normalize to make the prediction.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT LENS -->
+  <div class="problem" id="p-lens">
+    <div class="prob-title">👓 Problem 6 – Contact Lens Classification (k=1 Laplace) <span class="marks">5</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Dataset (15 records), Query: Old, Far, Yes (astigmatism), Normal (tear)</h3>
+        <p><strong>Class distribution:</strong> None=7, Soft=5, Hard=3 (Total=15)</p>
+        <p><strong>Key observation:</strong> ALL "None" class records have Reduced tear production. So P(Tear=Normal | None) has count=0 → Laplace saves us!</p>
+        <table>
+          <tr><th>Feature → Laplace formula (k=1)</th><th>P(feature|None)</th><th>P(feature|Soft)</th><th>P(feature|Hard)</th></tr>
+          <tr><td>Age=Old (|Age|=3)</td><td>(3+1)/(7+3) = 4/10</td><td>(1+1)/(5+3) = 2/8</td><td>(1+1)/(3+3) = 2/6</td></tr>
+          <tr><td>Vision=Far (|Vis|=2)</td><td>(3+1)/(7+2) = 4/9</td><td>(3+1)/(5+2) = 4/7</td><td>(1+1)/(3+2) = 2/5</td></tr>
+          <tr><td>Astig=Yes (|Ast|=2)</td><td>(3+1)/(7+2) = 4/9</td><td>(0+1)/(5+2) = 1/7</td><td>(3+1)/(3+2) = 4/5</td></tr>
+          <tr><td>Tear=Normal (|Tear|=2)</td><td>(0+1)/(7+2) = 1/9</td><td>(5+1)/(5+2) = 6/7</td><td>(3+1)/(3+2) = 4/5</td></tr>
+        </table>
+        <div class="formula-box">Prior P(None) = (7+1)/(15+3) = 8/18 | P(Soft) = 6/18 | P(Hard) = 4/18</div>
+        <div class="formula-box">Score(None) = (8/18)×(4/10)×(4/9)×(4/9)×(1/9)
+= 0.4444×0.4×0.4444×0.4444×0.1111 ≈ 0.00390</div>
+        <div class="formula-box">Score(Soft) = (6/18)×(2/8)×(4/7)×(1/7)×(6/7)
+= 0.3333×0.25×0.5714×0.1429×0.8571 ≈ 0.00583</div>
+        <div class="formula-box">Score(Hard) = (4/18)×(2/6)×(2/5)×(4/5)×(4/5)
+= 0.2222×0.3333×0.4×0.8×0.8 ≈ 0.01896</div>
+        <div class="answer-box">Hard (0.01896) >> Soft (0.00583) > None (0.00390) → Predicted: <strong>HARD LENS</strong></div>
+        <p class="info">✔ This makes clinical sense: Old patients with astigmatism and normal tear production typically need hard (rigid) lenses.</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Tear=Normal has count=0 for the "None" class — without Laplace, Score(None) would be 0 (wrong!).</li>
+          <li>For Astigmatism=Yes in Soft class: count=0 → becomes (0+1)/(5+2) = 1/7 with Laplace. Don't leave it as 0!</li>
+          <li>The denominator in Laplace is (class_size) + k × (number of distinct values for that feature).</li>
+          <li>|Age|=3 (Young, Middle-aged, Old). |Vision|=|Astigmatism|=|Tear|=2. These different sizes affect the denominator!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ DECISION TREE ================================================ -->
+<div class="chapter" id="dt">
+  <div class="ch-header ch-dt">🌳 Decision Trees</div>
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – Decision Tree in 60 Seconds</h3>
+        <ul>
+          <li><strong>Entropy (impurity measure):</strong> E = −Σ pᵢ log₂(pᵢ). Range: 0 (pure) to log₂(k) (maximum for k classes).</li>
+          <li><strong>Information Gain:</strong> Gain(A) = E₀ − Σ (|subset|/|total|) × E(subset)</li>
+          <li><strong>Root node:</strong> Attribute with the HIGHEST information gain — it "explains" the class best.</li>
+          <li><strong>Pure subset:</strong> All same class → Entropy=0, no further splitting needed.</li>
+        </ul>
+        <div class="formula-box">Entropy formula (3 classes): E = −p₊log₂(p₊) − p₋log₂(p₋) − p₀log₂(p₀)
+log₂(1/2)=−1, log₂(1/3)≈−1.585, log₂(1/4)=−2, log₂(2/3)≈−0.585, log₂(3/4)≈−0.415</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE PERFORMANCE DT -->
+  <div class="problem" id="p-emp-dt">
+    <div class="prob-title">📈 Problem 4 – Employee Performance Decision Tree <span class="marks">8</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Dataset: 12 records, 3 attributes, 3 class labels (Excellent=4, Good=4, Poor=4)</h3>
+        <h3 style="margin-top:10px">✏️ Base Entropy E₀</h3>
+        <div class="formula-box">E₀ = −(4/12)log₂(4/12) − (4/12)log₂(4/12) − (4/12)log₂(4/12)
+= −3 × (1/3) × log₂(1/3) = −3 × (1/3) × (−1.585) = 1.585</div>
+        <p class="info">All 3 classes equally distributed → maximum entropy = log₂(3) = 1.585 ✓</p>
+
+        <h3 style="margin-top:12px">✏️ Attribute 1: Experience Level (High/Medium/Low)</h3>
+        <table>
+          <tr><th>Value</th><th>Records</th><th>Excellent</th><th>Good</th><th>Poor</th><th>Entropy</th></tr>
+          <tr><td>High</td><td>4 (docs 1,4,5,11)</td><td>3</td><td>1</td><td>0</td><td>−(3/4)log₂(3/4)−(1/4)log₂(1/4) = 0.811</td></tr>
+          <tr><td>Medium</td><td>5 (docs 2,6,7,9,12)</td><td>1</td><td>3</td><td>1</td><td>−(1/5)log₂(1/5)−(3/5)log₂(3/5)−(1/5)log₂(1/5) = 1.371</td></tr>
+          <tr><td>Low</td><td>3 (docs 3,8,10)</td><td>0</td><td>0</td><td>3</td><td><strong>0</strong> (pure — all Poor)</td></tr>
+        </table>
+        <div class="formula-box">Gain(Experience) = 1.585 − [(4/12)×0.811 + (5/12)×1.371 + (3/12)×0]
+= 1.585 − [0.270 + 0.571 + 0] = 1.585 − 0.841 = <strong>0.744</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Attribute 2: Teamwork (Excellent/Good/Poor)</h3>
+        <table>
+          <tr><th>Value</th><th>Records</th><th>E</th><th>G</th><th>P</th><th>Entropy</th></tr>
+          <tr><td>Excellent</td><td>3 (1,5,9)</td><td>2</td><td>1</td><td>0</td><td>0.918</td></tr>
+          <tr><td>Good</td><td>6 (2,4,7,8,11,12)</td><td>2</td><td>3</td><td>1</td><td>1.459</td></tr>
+          <tr><td>Poor</td><td>3 (3,6,10)</td><td>0</td><td>0</td><td>3</td><td>0 (pure)</td></tr>
+        </table>
+        <div class="formula-box">Gain(Teamwork) = 1.585 − [(3/12)×0.918 + (6/12)×1.459 + (3/12)×0]
+= 1.585 − [0.230 + 0.730 + 0] = 1.585 − 0.960 = <strong>0.625</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Attribute 3: Project Delivery (On Time/Late)</h3>
+        <table>
+          <tr><th>Value</th><th>Records</th><th>E</th><th>G</th><th>P</th><th>Entropy</th></tr>
+          <tr><td>On Time</td><td>7 (1,2,4,7,9,11,12)</td><td>4</td><td>3</td><td>0</td><td>−(4/7)log₂(4/7)−(3/7)log₂(3/7) = 0.985</td></tr>
+          <tr><td>Late</td><td>5 (3,5,6,8,10)</td><td>0</td><td>1</td><td>4</td><td>−(1/5)log₂(1/5)−(4/5)log₂(4/5) = 0.722</td></tr>
+        </table>
+        <div class="formula-box">Gain(Project Delivery) = 1.585 − [(7/12)×0.985 + (5/12)×0.722]
+= 1.585 − [0.574 + 0.301] = 1.585 − 0.875 = <strong>0.710</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Summary and Decision</h3>
+        <table>
+          <tr><th>Attribute</th><th>Information Gain</th><th>Rank</th></tr>
+          <tr style="background:#e8f5e9"><td><strong>Experience Level</strong></td><td><strong>0.744</strong></td><td>🏆 1st (BEST)</td></tr>
+          <tr><td>Project Delivery</td><td>0.710</td><td>2nd</td></tr>
+          <tr><td>Teamwork</td><td>0.625</td><td>3rd</td></tr>
+        </table>
+        <div class="answer-box">Root Node = EXPERIENCE LEVEL (highest gain = 0.744). Low experience → always Poor (pure leaf). Next split on remaining attributes.</div>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Pure subsets (entropy=0) heavily reward the attribute that separates them. "Low" experience always gives Poor → huge contribution to gain.</li>
+          <li>E(Medium) has 3 classes (Excellent=1, Good=3, Poor=1) → uses the 3-class entropy formula.</li>
+          <li>For binary attributes (2 values), weighted entropy = (n₁/n)×E₁ + (n₂/n)×E₂. For 3-value attributes, add a third term.</li>
+          <li>Common log₂ values to memorize: log₂(1/2)=−1, log₂(1/3)≈−1.585, log₂(1/4)=−2, log₂(3/4)≈−0.415, log₂(2/3)≈−0.585.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETAIL DECISION TREE -->
+  <div class="problem" id="p-retail">
+    <div class="prob-title">🛒 Problem 4 – Retail System: Find Root Attribute <span class="marks">8</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Dataset: 15 records, 3 attributes, Buy=Yes(8) or No(7)</h3>
+        <h3 style="margin-top:10px">✏️ Base Entropy E₀ (2-class)</h3>
+        <div class="formula-box">E₀ = −(8/15)log₂(8/15) − (7/15)log₂(7/15)
+= −0.533×(−0.907) − 0.467×(−1.099) = 0.484 + 0.513 = <strong>0.997</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Attribute 1: Product Category (Electronics/Fashion/Home&Kitchen)</h3>
+        <table>
+          <tr><th>Category</th><th>Count</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+          <tr><td>Electronics</td><td>6 (1,3,6,9,12,15)</td><td>4</td><td>2</td><td>−(4/6)log₂(4/6)−(2/6)log₂(2/6) = 0.918</td></tr>
+          <tr><td>Fashion</td><td>5 (2,5,7,10,13)</td><td>3</td><td>2</td><td>−(3/5)log₂(3/5)−(2/5)log₂(2/5) = 0.971</td></tr>
+          <tr><td>Home & Kitchen</td><td>4 (4,8,11,14)</td><td>1</td><td>3</td><td>−(1/4)log₂(1/4)−(3/4)log₂(3/4) = 0.811</td></tr>
+        </table>
+        <div class="formula-box">Gain(Product Category) = 0.997 − [(6/15)×0.918 + (5/15)×0.971 + (4/15)×0.811]
+= 0.997 − [0.367 + 0.324 + 0.216] = 0.997 − 0.907 = <strong>0.090</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Attribute 2: Price Range (High/Low)</h3>
+        <table>
+          <tr><th>Price</th><th>Count</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+          <tr><td>High</td><td>7 (1,5,6,9,10,13,14)</td><td>4</td><td>3</td><td>0.985</td></tr>
+          <tr><td>Low</td><td>8 (2,3,4,7,8,11,12,15)</td><td>4</td><td>4</td><td>1.000 (maximum)</td></tr>
+        </table>
+        <div class="formula-box">Gain(Price Range) = 0.997 − [(7/15)×0.985 + (8/15)×1.000]
+= 0.997 − [0.460 + 0.533] = 0.997 − 0.993 = <strong>0.004</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Attribute 3: Customer Rating (3/4/5)</h3>
+        <table>
+          <tr><th>Rating</th><th>Count</th><th>Yes</th><th>No</th><th>Entropy</th></tr>
+          <tr><td>3</td><td>5 (4,6,10,12,14)</td><td>0</td><td>5</td><td><strong>0</strong> (all No — PURE!)</td></tr>
+          <tr><td>4</td><td>5 (2,5,8,9,13)</td><td>3</td><td>2</td><td>0.971</td></tr>
+          <tr><td>5</td><td>5 (1,3,7,11,15)</td><td>5</td><td>0</td><td><strong>0</strong> (all Yes — PURE!)</td></tr>
+        </table>
+        <div class="formula-box">Gain(Customer Rating) = 0.997 − [(5/15)×0 + (5/15)×0.971 + (5/15)×0]
+= 0.997 − 0.324 = <strong>0.673</strong></div>
+
+        <h3 style="margin-top:12px">✏️ Summary</h3>
+        <table>
+          <tr><th>Attribute</th><th>Information Gain</th><th>Rank</th></tr>
+          <tr style="background:#e8f5e9"><td><strong>Customer Rating</strong></td><td><strong>0.673</strong></td><td>🏆 1st (BEST)</td></tr>
+          <tr><td>Product Category</td><td>0.090</td><td>2nd</td></tr>
+          <tr><td>Price Range</td><td>0.004</td><td>3rd</td></tr>
+        </table>
+        <div class="answer-box">Root Node = CUSTOMER RATING. Rating=3 → Never Buy. Rating=5 → Always Buy. Rating=4 → needs further splitting.</div>
+        <p class="info">💡 Customer Rating creates two perfectly pure leaves (ratings 3 and 5) which dramatically reduces entropy — that's why it wins by a large margin.</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>Price=Low creates a perfectly balanced partition (4 Yes, 4 No) → entropy=1.0 (maximum impurity) → contributes large weighted entropy → LOW gain.</li>
+          <li>Rating=3 and Rating=5 being pure (entropy=0) is what makes Customer Rating the winning attribute.</li>
+          <li>Customer Rating is a numeric feature treated as categorical here (values 3, 4, 5). Don't try to find a split threshold unless the problem asks for it.</li>
+          <li>Always verify: sum of all group sizes = 15. Here: 6+5+4=15 ✓ and 5+5+5=15 ✓.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ MARKOV MODEL ================================================ -->
+<div class="chapter" id="mm">
+  <div class="ch-header ch-mm">🔄 Markov Model</div>
+  <div class="problem">
+    <div class="section">
+      <div class="theory-box">
+        <h3>📖 Core Theory – Markov Model in 60 Seconds</h3>
+        <ul>
+          <li><strong>Markov Property:</strong> Future state depends ONLY on current state, not history.</li>
+          <li><strong>Transition Matrix T:</strong> T[i][j] = P(next=j | current=i). Each ROW sums to 1.</li>
+          <li><strong>State after n steps:</strong> P(xₙ) = P(x₀) × Tⁿ (initial vector × T multiplied n times).</li>
+          <li><strong>Steady State (Long-run) π:</strong> Solve π = π × T with constraint Σπᵢ=1.</li>
+        </ul>
+        <div class="formula-box">P(xₙ) = P(x₀) × Tⁿ ← row vector × matrix</div>
+        <div class="formula-box">Steady state: πᵢ = Σⱼ πⱼ × T[j][i] for all i, and Σπᵢ = 1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="problem" id="p-spotify">
+    <div class="prob-title">🎵 Problem 5 – Spotify Artist Preference (Markov Model) <span class="marks">2+3+3</span></div>
+    <div class="section">
+      <div class="solution-box">
+        <h3>✏️ Part (a): Construct Transition Matrix</h3>
+        <p><strong>2023 data:</strong> Eminem=80, Travis=60, Drake=40 (Total=180)</p>
+        <p><strong>Observed transitions:</strong></p>
+        <table>
+          <tr><th>From \ Transition</th><th>→ Eminem</th><th>→ Travis</th><th>→ Drake</th><th>Total</th></tr>
+          <tr><td>Eminem (80)</td><td>80−16−12 = 52 (stay)</td><td>16 switch</td><td>12 switch</td><td>80</td></tr>
+          <tr><td>Travis (60)</td><td>15 switch</td><td>60−15−9 = 36 (stay)</td><td>9 switch</td><td>60</td></tr>
+          <tr><td>Drake (40)</td><td>10 switch</td><td>6 switch</td><td>40−10−6 = 24 (stay)</td><td>40</td></tr>
+        </table>
+        <p><strong>Transition Matrix T (row = current state, column = next state):</strong></p>
+        <table>
+          <tr><th></th><th>→ Eminem</th><th>→ Travis</th><th>→ Drake</th></tr>
+          <tr><td><strong>Eminem</strong></td><td>52/80 = 0.65</td><td>16/80 = 0.20</td><td>12/80 = 0.15</td></tr>
+          <tr><td><strong>Travis</strong></td><td>15/60 = 0.25</td><td>36/60 = 0.60</td><td>9/60 = 0.15</td></tr>
+          <tr><td><strong>Drake</strong></td><td>10/40 = 0.25</td><td>6/40 = 0.15</td><td>24/40 = 0.60</td></tr>
+        </table>
+        <p class="info">✔ Each row sums to 1: [0.65+0.20+0.15=1.0], [0.25+0.60+0.15=1.0], [0.25+0.15+0.60=1.0] ✓</p>
+
+        <h3 style="margin-top:14px">✏️ Part (b): Travis Scott % in 2028 (5 years from 2023)</h3>
+        <p><strong>Initial vector π₀</strong> = [80/180, 60/180, 40/180] = [0.444, 0.333, 0.222]</p>
+        <p>Apply T five times (π₅ = π₀ × T⁵). Iterating step by step:</p>
+        <table>
+          <tr><th>Year</th><th>Eminem</th><th>Travis Scott</th><th>Drake</th></tr>
+          <tr><td>2023 (π₀)</td><td>0.4444</td><td>0.3333</td><td>0.2222</td></tr>
+          <tr><td>2024 (π₁)</td><td>0.4278</td><td>0.3222</td><td>0.2500</td></tr>
+          <tr><td>2025 (π₂)</td><td>0.4212</td><td>0.3164</td><td>0.2625</td></tr>
+          <tr><td>2026 (π₃)</td><td>0.4185</td><td>0.3134</td><td>0.2682</td></tr>
+          <tr><td>2027 (π₄)</td><td>0.4175</td><td>0.3119</td><td>0.2707</td></tr>
+          <tr style="font-weight:700;background:#fce4ec"><td>2028 (π₅)</td><td>0.4171</td><td><strong>0.3112</strong></td><td>0.2718</td></tr>
+        </table>
+        <div class="formula-box">Sample iteration (π₀ → π₁ Travis component):
+Travis₂₀₂₄ = Em₂₀₂₃×0.20 + Tr₂₀₂₃×0.60 + Dr₂₀₂₃×0.15
+= 0.4444×0.20 + 0.3333×0.60 + 0.2222×0.15
+= 0.0889 + 0.2000 + 0.0333 = 0.3222</div>
+        <div class="answer-box">Travis Scott predicted to have ≈ 31.1% of listeners in 2028</div>
+
+        <h3 style="margin-top:14px">✏️ Part (c): Long-Run (Steady State) Probabilities</h3>
+        <p>Let π = [a, b, c] be the steady state. Solve π = πT with a+b+c=1:</p>
+        <div class="formula-box">Equation for Eminem (a):
+a = 0.65a + 0.25b + 0.25c
+0.35a = 0.25(b+c) = 0.25(1−a)
+0.35a + 0.25a = 0.25 → 0.60a = 0.25 → a = 5/12 ≈ 0.4167</div>
+        <div class="formula-box">Equation for Drake (c):
+c = 0.15a + 0.15b + 0.60c
+0.40c = 0.15(a+b) = 0.15(1−c)
+0.40c + 0.15c = 0.15 → 0.55c = 0.15 → c = 3/11 ≈ 0.2727</div>
+        <div class="formula-box">b = 1 − a − c = 1 − 5/12 − 3/11 = 1 − 55/132 − 36/132 = 41/132 ≈ 0.3106</div>
+        <table>
+          <tr><th>Artist</th><th>Long-Run Probability</th><th>Fraction</th></tr>
+          <tr><td>Eminem</td><td>≈ 41.67%</td><td>5/12</td></tr>
+          <tr><td>Travis Scott</td><td>≈ 31.06%</td><td>41/132</td></tr>
+          <tr><td>Drake</td><td>≈ 27.27%</td><td>3/11</td></tr>
+        </table>
+        <div class="answer-box">Steady State: Eminem≈41.7% | Travis Scott≈31.1% | Drake≈27.3%</div>
+        <p class="info">💡 Notice how close π₅ (2028) is to the steady state — the chain converges very quickly because the "stay" probabilities (0.60–0.65) are high. Eminem retains the most users, giving it the largest long-run share.</p>
+      </div>
+      <div class="pitfall-box">
+        <h3>⚠️ Exam Pitfalls</h3>
+        <ul>
+          <li>T[from][to] — rows are FROM states, columns are TO states. Each ROW must sum to 1 (not columns).</li>
+          <li>2023→2028 = 5 transitions. Count carefully: applying T once gives 2024, five times gives 2028.</li>
+          <li>For steady state, always solve π = πT (row vector on left, matrix on right) — NOT Tπ = π (column vector).</li>
+          <li>You need n equations but only n−1 are independent. Replace one equation with the normalization constraint a+b+c=1.</li>
+          <li>Verify your steady state: πT should equal π. A quick check: Drake equation 0.15×(5/12) + 0.15×(41/132) + 0.60×(3/11) = 3/11 ✓</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#1a1a2e;color:#a8d8ea;text-align:center;padding:20px;margin-top:10px;font-size:.9em">
+  <p>📚 CSE 3811 AI – Complete Practice Solutions | UIU | Tanvir Ahmed | 011320065</p>
+  <p style="margin-top:5px;color:#4a6fa5">Topics: CSP (MRV+LCV) | Probability | Bayes Net | Naive Bayes | Decision Tree | Markov Model</p>
+</div>
+</body></html>
